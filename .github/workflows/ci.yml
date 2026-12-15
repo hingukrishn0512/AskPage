@@ -27,7 +27,7 @@ jobs:
             torch fastapi uvicorn pydantic pydantic-settings python-multipart \
             "sqlalchemy[asyncio]" asyncpg pgvector pymupdf pymupdf4llm \
             tiktoken rank-bm25 tenacity langfuse numpy sentence-transformers \
-            pyjwt bcrypt httpx pytest pytest-asyncio ruff
+            "pyjwt[crypto]" bcrypt httpx pytest pytest-asyncio ruff
 
       - name: Run Ruff linter
         run: ruff check app tests evals
