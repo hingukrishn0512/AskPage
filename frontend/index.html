@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AskPage — Evaluated Hybrid RAG &amp; Page-Verified Answers</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Sticky Minimal Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand" id="brandHomeBtn">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">AskPage</span>
+      </a>
+
+      <div class="nav-right">
+        <!-- Public Navigation -->
+        <nav id="publicNav" class="nav-links">
+          <a href="#workflow" id="navWorkflowLink" class="nav-link">How it works</a>
+          <a href="#modes" id="navModesLink" class="nav-link">What we provide</a>
+          <button type="button" id="navLoginBtn" class="btn btn-ghost">Sign In</button>
+          <button type="button" id="navJoinBtn" class="btn btn-primary">Join Free</button>
+        </nav>
+
+        <!-- Authenticated Workspace Navigation -->
+        <nav id="privateNav" class="nav-links hidden">
+          <button type="button" class="nav-link ws-tab active" data-ws="qa">Workspace</button>
+          <button type="button" class="nav-link ws-tab" data-ws="metrics">Benchmarks &amp; Telemetry</button>
+          <div class="account-menu-wrap" id="accountMenuWrap">
+            <button
+              type="button"
+              id="accountMenuBtn"
+              class="account-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <span class="avatar-circle sm" id="navAvatarBadge" aria-hidden="true"></span>
+              <span class="account-trigger-name" id="userDisplayName">Account</span>
+              <span class="account-caret" aria-hidden="true">&#x25BE;</span>
+            </button>
+            <div id="accountDropdown" class="account-dropdown hidden" role="menu">
+              <div class="account-dd-head">
+                <span class="avatar-circle md" id="dropdownAvatarBadge" aria-hidden="true"></span>
+                <div class="account-dd-meta">
+                  <div class="account-dd-name" id="dropdownName">Account</div>
+                  <div class="account-dd-email" id="dropdownEmail"></div>
+                </div>
+              </div>
+              <div class="account-dd-sep"></div>
+              <button type="button" id="openAccountBtn" class="dropdown-item" role="menuitem">
+                <span>Account &amp; Security</span>
+              </button>
+              <button type="button" id="logoutBtn" class="dropdown-item danger" role="menuitem">
+                <span>Sign Out</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <button type="button" id="themeToggleBtn" class="theme-toggle" aria-label="Toggle dark mode" title="Switch Light / Dark theme">
+          <span id="themeIcon" aria-hidden="true">&#x263E;</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: LANDING PAGE -->
+  <main id="landingView" class="view active">
+    <!-- Screen 1: Modern Split Hero + Interactive Preview -->
+    <section id="top" class="hero reveal">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-title">
+            Ask your files. Get <span class="text-orange">page-verified</span> answers.
+          </h1>
+          <p class="hero-sub">
+            Upload any PDF or text document and ask questions in plain English. AskPage shows the exact page proof behind every answer—or tells you honestly when the answer isn&rsquo;t there.
+          </p>
+          <div class="hero-actions">
+            <button type="button" id="heroJoinBtn" class="btn btn-primary btn-lg">Get Started Free &rarr;</button>
+            <button type="button" id="heroLoginBtn" class="btn btn-outline btn-lg">Sign In</button>
+          </div>
+          <p class="hero-meta">Trusted by <strong id="activeUsersCount">50+</strong> active users &bull; <strong id="heroRecallStat">88.9%</strong> Answer Accuracy</p>
+        </div>
+
+        <!-- Interactive User Journey Path Card (Fixed Height, Zero Layout Shift) -->
+        <div class="hero-guide" aria-label="How to use AskPage">
+          <div class="guide-header">
+            <span class="guide-title">How to use AskPage</span>
+            <span class="guide-limits">.pdf .md .txt &bull; Max 25 MB</span>
+          </div>
+
+          <ol class="guide-steps">
+            <li>
+              <span class="step-idx">01</span>
+              <div>
+                <strong>Create your private vault</strong>
+                <p>Sign up free to keep your files and history private.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-idx">02</span>
+              <div>
+                <strong>Upload your documents</strong>
+                <p>Drop PDF, Markdown, or TXT up to 25 MB; pages auto-index.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-idx">03</span>
+              <div>
+                <strong>Pick files &amp; ask anything</strong>
+                <p>Check specific files and ask questions in plain English.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-idx">04</span>
+              <div>
+                <strong>Read answers with proof</strong>
+                <p>Get clickable page citations&mdash;never made-up guesses.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Interactive Workflow Path -->
+    <section id="workflow" class="section reveal">
+      <div class="section-head-split">
+        <h2>How every question gets answered</h2>
+        <p>Click any step to see how AskPage turns your uploaded files into reliable, page-backed answers.</p>
+      </div>
+
+      <div class="pipeline-diagram">
+        <button type="button" class="pipe-node active" data-stage="ingest">
+          <span class="pipe-step">01</span>
+          <strong>Upload &amp; Organize</strong>
+          <span>PDF / MD / TXT &le; 25 MB</span>
+        </button>
+        <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+        <button type="button" class="pipe-node" data-stage="hybrid">
+          <span class="pipe-step">02</span>
+          <strong>Word + Meaning Search</strong>
+          <span>Finds exact terms &amp; ideas</span>
+        </button>
+        <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+        <button type="button" class="pipe-node" data-stage="rerank">
+          <span class="pipe-step">03</span>
+          <strong>Fact-Check Filter</strong>
+          <span>Blocks weak or missing matches</span>
+        </button>
+        <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+        <button type="button" class="pipe-node" data-stage="cite">
+          <span class="pipe-step">04</span>
+          <strong>Verified Answer</strong>
+          <span>Live reply + clickable page proof</span>
+        </button>
+      </div>
+
+      <div class="stage-detail-bar" id="stageDetailPanel">
+        <strong id="stageDetailTitle">01 &middot; Upload &amp; Page Organization</strong>
+        <span id="stageDetailCopy">Supports PDF, Markdown, and text files up to 25 MB. Avoids duplicate uploads automatically and keeps every page number and heading intact.</span>
+      </div>
+    </section>
+
+    <!-- Screen 3: Services, Search Modes & Plain-Language Examples -->
+    <section id="modes" class="section reveal">
+      <div class="section-head-split">
+        <h2>What we provide</h2>
+      </div>
+
+      <div class="modes-grid">
+        <button type="button" class="mode-card" data-rmode="naive">
+          <span class="mode-tag">01 &bull; Search Mode</span>
+          <h3>Quick Topic Search</h3>
+          <p>Reads the overall meaning of your question and finds pages talking about the same topic, even with different words.</p>
+        </button>
+
+        <button type="button" class="mode-card" data-rmode="hybrid">
+          <span class="mode-tag">02 &bull; Search Mode</span>
+          <h3>Word + Meaning Search</h3>
+          <p>Matches both exact terms (like invoice IDs or policy numbers) and general meaning together in one search.</p>
+        </button>
+
+        <button type="button" class="mode-card active" data-rmode="hybrid_rerank">
+          <span class="mode-tag">03 &bull; Recommended Mode</span>
+          <h3>Fact-Checked Search</h3>
+          <p>Reviews every matching page for truthfulness and refuses to make up an answer when facts are missing.</p>
+        </button>
+
+        <button type="button" class="mode-card wide-card" data-rmode="telemetry">
+          <span class="mode-tag">04 &bull; Private Tracking</span>
+          <h3>Speed &amp; Usage Tracking (Telemetry)</h3>
+          <p>Records how fast each answer was found, tracks word usage, and keeps your private query log visible only to you.</p>
+        </button>
+
+        <button type="button" class="mode-card wide-card" data-rmode="benchmarks">
+          <span class="mode-tag">05 &bull; Quality Proof</span>
+          <h3>Accuracy Scorecard (Benchmarks)</h3>
+          <p>Tests all three search modes side-by-side so you can compare how often each mode picks the right page and avoids guessing.</p>
+        </button>
+      </div>
+
+      <div class="mode-example-box" id="modeExampleBox">
+        <div class="example-row">
+          <span class="ex-label">EXAMPLE INPUT</span>
+          <strong id="modeExQuery">&ldquo;What is our Form W-9 rule, and can I claim a surfboard on my travel bill?&rdquo;</strong>
+        </div>
+        <div class="example-row">
+          <span class="ex-label">HOW IT BEHAVES</span>
+          <span id="modeExMechanism">Finds the exact Form W-9 section, double-checks whether surfboards appear anywhere in your files, and blocks unsupported guesses.</span>
+        </div>
+        <div class="example-row">
+          <span class="ex-label">OUTPUT</span>
+          <span id="modeExOutput" class="ex-output">Answers the Form W-9 question using <span class="mono-tag">[travel_policy.pdf, p.2]</span> and clearly says your documents do not mention surfboards.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark small">A</span>
+          <span>AskPage &mdash; Answers backed by your own pages &bull; 50+ active users</span>
+        </div>
+        <button type="button" id="footerJoinBtn" class="btn btn-primary">Create Free Account</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- VIEW 2: AUTHENTICATION (SIGN IN / JOIN) -->
+  <main id="authView" class="view hidden">
+    <section class="auth-wrapper">
+      <div class="auth-card">
+        <h2 id="authTitle">Welcome back</h2>
+        <p id="authSubtitle" class="auth-sub">Sign in to your private document vault and query history.</p>
+
+        <div class="auth-tabs">
+          <button type="button" id="tabLoginBtn" class="auth-tab active">Sign In</button>
+          <button type="button" id="tabRegisterBtn" class="auth-tab">Join Free</button>
+        </div>
+
+        <div id="googleAuthSection" class="google-auth-section hidden">
+          <div id="googleButtonSlot" class="google-btn-slot"></div>
+          <p id="googleOnlyNotice" class="google-only-notice hidden">
+            New accounts verify automatically with Google so fake emails cannot be created.
+          </p>
+          <div id="authOrDivider" class="auth-divider"><span>or use email &amp; password</span></div>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <div id="nameFieldWrap" class="field hidden">
+            <label for="authName">Full Name</label>
+            <input id="authName" type="text" placeholder="Krishn Hingu" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="authEmail">Email Address</label>
+            <input id="authEmail" type="email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="authPassword">Password</label>
+            <div class="pw-wrap">
+              <input id="authPassword" type="password" placeholder="Minimum 6 characters" required minlength="6" autocomplete="current-password" />
+              <button type="button" id="togglePwBtn" class="pw-toggle" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <div id="authError" class="form-error hidden"></div>
+          <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+
+        <button type="button" id="authBackBtn" class="text-link">&larr; Back to home</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 3: AUTHENTICATED RAG WORKSPACE -->
+  <main id="workspaceView" class="view hidden">
+    <section id="ws-qa" class="ws-section active">
+      <div class="workspace-grid">
+        <aside class="sidebar">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Upload Document</h3>
+              <span class="hint">PDF, MD, TXT &bull; Max 25 MB</span>
+            </div>
+            <form id="ingestForm" class="stack-sm">
+              <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Drop files or click to browse">
+                <input id="fileInput" type="file" accept=".pdf,.md,.markdown,.txt" multiple hidden />
+                <div class="drop-zone-title">Drop PDF, MD, or TXT files here</div>
+                <div class="hint">or click to browse (supports multiple files)</div>
+                <div id="dropFileLabel" class="drop-file-label hidden"></div>
+              </div>
+              <button type="submit" id="uploadBtn" class="btn btn-primary btn-block">Upload &amp; Index</button>
+            </form>
+            <div id="ingestProgressWrap" class="ingest-progress-wrap hidden">
+              <div class="ingest-progress-track">
+                <div id="ingestProgressFill" class="ingest-progress-fill"></div>
+              </div>
+              <div id="ingestProgressText" class="hint"></div>
+            </div>
+            <div id="ingestStatus" class="status-msg hidden"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Your Documents</h3>
+              <button type="button" id="refreshDocsBtn" class="icon-btn" title="Refresh list">&#x21bb;</button>
+            </div>
+            <div id="docScopeBar" class="doc-scope-bar">
+              <span id="docScopeHint">Check documents to search only those</span>
+              <button type="button" id="clearDocSelectionBtn" class="text-btn hidden">Clear</button>
+            </div>
+            <div id="docDeleteProgressWrap" class="ingest-progress-wrap hidden">
+              <div class="ingest-progress-track">
+                <div id="docDeleteProgressFill" class="ingest-progress-fill danger"></div>
+              </div>
+              <div id="docDeleteProgressText" class="hint"></div>
+            </div>
+            <div id="docList" class="doc-list">
+              <div class="empty-state">No documents loaded.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Query History</h3>
+              <button type="button" id="clearHistoryBtn" class="text-btn">Clear</button>
+            </div>
+            <div id="historyList" class="history-list">
+              <div class="empty-state">Your past questions will appear here.</div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="qa-stage">
+          <div class="panel composer-panel">
+            <form id="queryForm" class="stack-md">
+              <div class="active-context-bar">
+                <div class="active-pills-group">
+                  <span class="scope-pill mode-pill-indicator" id="activeModeChip">Mode: Fact-Checked Search</span>
+                  <div id="activeScopeChips" class="active-scope-chips">
+                    <span class="scope-pill muted-pill">Scope: All Uploaded Documents</span>
+                  </div>
+                </div>
+                <div class="composer-right-tools">
+                  <button type="button" id="newChatBtn" class="text-btn hidden" title="Start a fresh conversation thread">New Chat</button>
+                  <label class="page-inline-filter" for="pageFilterInput">
+                    <span>Page</span>
+                    <input id="pageFilterInput" type="number" min="1" placeholder="Any" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="prompt-row">
+                <textarea id="queryInput" rows="2" placeholder="Ask a question or follow-up grounded in your documents..." required></textarea>
+                <button type="submit" id="askBtn" class="btn btn-primary">Ask &amp; Stream</button>
+              </div>
+              <div id="starterChipsRow" class="starter-chips hidden"></div>
+            </form>
+          </div>
+
+          <div id="qaThread" class="qa-thread hidden"></div>
+
+          <div id="answerCard" class="panel answer-panel hidden">
+            <div class="answer-header">
+              <div class="badges-row">
+                <span id="answerModeBadge" class="badge">hybrid_rerank</span>
+                <span id="abstentionBadge" class="badge hidden"></span>
+              </div>
+              <div class="answer-meta-actions">
+                <div id="stageTimingInline" class="timing-inline"></div>
+                <button type="button" id="copyAnswerBtn" class="btn btn-ghost btn-sm">Copy</button>
+              </div>
+            </div>
+            <div id="currentQuestionLabel" class="qa-current-q hidden"></div>
+            <div id="answerBody" class="answer-body"></div>
+
+            <div id="citationsPanel" class="citations-panel hidden">
+              <h4>Referenced Evidence <span class="hint">(click a citation to highlight)</span></h4>
+              <div id="citationsList" class="citations-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Third Section: Retrieval Modes Summary, Situations & Simple Examples -->
+        <aside class="modes-rail" aria-label="Retrieval Modes Guide">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Retrieval Modes Guide</h3>
+              <span class="hint">Click to use</span>
+            </div>
+
+            <div id="wsModesGuide" class="ws-modes-list">
+              <button type="button" class="ws-mode-card active" data-wsmode="hybrid_rerank">
+                <div class="ws-mode-top">
+                  <strong>Fact-Checked Search</strong>
+                  <span class="ws-mode-pill">Best Accuracy</span>
+                </div>
+                <p class="ws-mode-sub">Hybrid + Cross-Encoder Rerank</p>
+                <p class="ws-mode-line"><b>What it does:</b> Checks word + meaning matches carefully and refuses to guess if facts are missing.</p>
+                <p class="ws-mode-line"><b>When to use:</b> Contracts, resumes, policies, or anytime you need verified page proof.</p>
+                <div class="ws-mode-ex">
+                  <span><b>Example:</b> &ldquo;Does this resume list Django, and what is their salary?&rdquo;</span>
+                  <small>Cites Django from page 1 and honestly states salary is not in the file.</small>
+                </div>
+              </button>
+
+              <button type="button" class="ws-mode-card" data-wsmode="hybrid">
+                <div class="ws-mode-top">
+                  <strong>Word + Meaning Search</strong>
+                  <span class="ws-mode-pill">Exact + Fast</span>
+                </div>
+                <p class="ws-mode-sub">Hybrid (Vector + BM25 RRF)</p>
+                <p class="ws-mode-line"><b>What it does:</b> Matches exact names, IDs, or keywords together with the overall topic.</p>
+                <p class="ws-mode-line"><b>When to use:</b> Searching specific skills, invoice codes, dates, or tool names like &ldquo;Python&rdquo;.</p>
+                <div class="ws-mode-ex">
+                  <span><b>Example:</b> &ldquo;Find Form W-9 rules or SKU-402 details.&rdquo;</span>
+                  <small>Pulls exact keyword matches in milliseconds without skipping codes.</small>
+                </div>
+              </button>
+
+              <button type="button" class="ws-mode-card" data-wsmode="naive">
+                <div class="ws-mode-top">
+                  <strong>Quick Topic Search</strong>
+                  <span class="ws-mode-pill">Baseline</span>
+                </div>
+                <p class="ws-mode-sub">Naive Vector Search</p>
+                <p class="ws-mode-line"><b>What it does:</b> Looks purely for pages with a similar overall idea, even if words differ.</p>
+                <p class="ws-mode-line"><b>When to use:</b> High-level summaries when exact keywords are not important.</p>
+                <div class="ws-mode-ex">
+                  <span><b>Example:</b> &ldquo;What is this uploaded file mainly about?&rdquo;</span>
+                  <small>Quickly summarizes general themes (may miss exact IDs).</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ws-metrics" class="ws-section hidden">
+      <div class="metrics-container">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Retrieval Strategy Benchmark (Latest Ablation)</h3>
+          </div>
+          <div id="benchmarkContainer"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Recent Request Telemetry Traces</h3>
+            <button type="button" id="refreshMetricsBtn" class="btn btn-ghost">Refresh</button>
+          </div>
+          <div id="tracesContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ws-account" class="ws-section hidden">
+      <div class="account-container">
+        <div class="account-page-head">
+          <div>
+            <h2>Account &amp; Security</h2>
+            <p class="hint">Customize your profile identity, rotate your password, export your vault metadata, or permanently close your account.</p>
+          </div>
+          <button type="button" id="backToWorkspaceBtn" class="btn btn-outline">Back to Workspace</button>
+        </div>
+
+        <div class="account-grid">
+          <div class="account-col">
+            <!-- Profile & Avatar Customization -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Profile &amp; Avatar</h3>
+              </div>
+              <div class="avatar-preview-row">
+                <div class="avatar-preview-identity">
+                  <span class="avatar-circle lg" id="profileAvatarPreview" aria-hidden="true"></span>
+                  <div class="avatar-preview-text">
+                    <div class="avatar-preview-name" id="profilePreviewName">Account</div>
+                    <div class="avatar-email-line">
+                      <span class="hint" id="profilePreviewEmail"></span>
+                      <span id="emailVerifiedPill" class="verified-pill hidden">Verified Email</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="avatar-upload-actions">
+                  <input
+                    type="file"
+                    id="avatarFileInput"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    hidden
+                  />
+                  <button type="button" id="uploadAvatarPhotoBtn" class="btn btn-outline btn-sm">Upload Photo</button>
+                  <button type="button" id="removeAvatarPhotoBtn" class="btn btn-ghost btn-sm hidden">Remove</button>
+                </div>
+              </div>
+              <form id="profileForm" class="stack-md">
+                <div class="field">
+                  <label for="profileNameInput">Display Name</label>
+                  <input id="profileNameInput" type="text" minlength="2" maxlength="80" required placeholder="Your display name" />
+                </div>
+
+                <div class="field">
+                  <label>Avatar Color <span class="hint">(when no photo uploaded)</span></label>
+                  <div class="avatar-color-grid" id="avatarColorGrid" role="radiogroup" aria-label="Avatar color">
+                    <button type="button" class="color-swatch" data-color="#d9531e" style="--swatch:#d9531e" title="Burnt Orange" aria-label="Burnt Orange"></button>
+                    <button type="button" class="color-swatch" data-color="#f59e0b" style="--swatch:#f59e0b" title="Warm Gold" aria-label="Warm Gold"></button>
+                    <button type="button" class="color-swatch" data-color="#0f766e" style="--swatch:#0f766e" title="Deep Teal" aria-label="Deep Teal"></button>
+                    <button type="button" class="color-swatch" data-color="#2563eb" style="--swatch:#2563eb" title="Cobalt Blue" aria-label="Cobalt Blue"></button>
+                    <button type="button" class="color-swatch" data-color="#7c3aed" style="--swatch:#7c3aed" title="Royal Violet" aria-label="Royal Violet"></button>
+                    <button type="button" class="color-swatch" data-color="#be123c" style="--swatch:#be123c" title="Crimson" aria-label="Crimson"></button>
+                    <button type="button" class="color-swatch" data-color="#374151" style="--swatch:#374151" title="Slate Charcoal" aria-label="Slate Charcoal"></button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Avatar Emblem</label>
+                  <div class="avatar-icon-grid" id="avatarIconGrid" role="radiogroup" aria-label="Avatar emblem">
+                    <button type="button" class="icon-choice" data-icon="initials">
+                      <span class="icon-glyph">AA</span>
+                      <span>Initials</span>
+                    </button>
+                    <button type="button" class="icon-choice" data-icon="shield">
+                      <span class="icon-glyph">&#x25C8;</span>
+                      <span>Shield</span>
+                    </button>
+                    <button type="button" class="icon-choice" data-icon="compass">
+                      <span class="icon-glyph">&#x2726;</span>
+                      <span>Compass</span>
+                    </button>
+                    <button type="button" class="icon-choice" data-icon="spark">
+                      <span class="icon-glyph">&#x2736;</span>
+                      <span>Spark</span>
+                    </button>
+                    <button type="button" class="icon-choice" data-icon="terminal">
+                      <span class="icon-glyph">&gt;_</span>
+                      <span>Terminal</span>
+                    </button>
+                    <button type="button" class="icon-choice" data-icon="book">
+                      <span class="icon-glyph">&#x25A3;</span>
+                      <span>Codex</span>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" id="saveProfileBtn" class="btn btn-primary">Save Profile Changes</button>
+                <div id="profileStatus" class="status-msg hidden"></div>
+              </form>
+            </div>
+
+            <!-- Account Overview & Data Export -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Account Overview &amp; Vault Export</h3>
+              </div>
+              <div class="account-meta-grid">
+                <div class="account-meta-row">
+                  <span class="hint">System Status</span>
+                  <span class="status-inline">
+                    <span class="status-dot ok" id="healthBadge"></span>
+                    <span id="healthLabelText">Checking connection...</span>
+                  </span>
+                </div>
+                <div class="account-meta-row">
+                  <span class="hint">Member Since</span>
+                  <strong id="accMemberSince">&mdash;</strong>
+                </div>
+                <div class="account-meta-row">
+                  <span class="hint">Private Documents</span>
+                  <strong id="accDocCount">0</strong>
+                </div>
+                <div class="account-meta-row">
+                  <span class="hint">Recorded Queries</span>
+                  <strong id="accQueryCount">0</strong>
+                </div>
+              </div>
+              <p class="hint account-export-copy">
+                Download a JSON archive of your account profile, indexed document metadata, and saved query history.
+              </p>
+              <button type="button" id="exportDataBtn" class="btn btn-outline full-width">Download Personal Data (.json)</button>
+              <div id="exportStatus" class="status-msg hidden"></div>
+            </div>
+          </div>
+
+          <div class="account-col">
+            <!-- Password & Security -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Password &amp; Security</h3>
+              </div>
+              <p id="setLocalPwHint" class="hint hidden">
+                Signed in via Google. You can optionally set a local backup password below.
+              </p>
+              <form id="changePwForm" class="stack-md">
+                <div class="field" id="currentPwWrap">
+                  <label for="currentPwInput">Current Password</label>
+                  <input id="currentPwInput" type="password" autocomplete="current-password" required placeholder="Enter current password" />
+                </div>
+                <div class="field">
+                  <label for="newPwInput">New Password</label>
+                  <input id="newPwInput" type="password" minlength="6" maxlength="72" autocomplete="new-password" required placeholder="At least 6 characters" />
+                </div>
+                <div class="field">
+                  <label for="confirmNewPwInput">Confirm New Password</label>
+                  <input id="confirmNewPwInput" type="password" minlength="6" maxlength="72" autocomplete="new-password" required placeholder="Re-enter new password" />
+                </div>
+                <button type="submit" id="savePwBtn" class="btn btn-outline">Update Password</button>
+                <div id="pwStatus" class="status-msg hidden"></div>
+              </form>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="panel danger-panel">
+              <div class="panel-head">
+                <h3>Danger Zone</h3>
+              </div>
+              <p class="hint">
+                Permanently delete your account, private uploaded PDFs, vector chunks, and query history. This action cannot be undone.
+              </p>
+              <form id="deleteAccountForm" class="stack-md">
+                <div class="field" id="delAccPwWrap">
+                  <label for="delAccPwInput">Confirm Current Password</label>
+                  <input id="delAccPwInput" type="password" autocomplete="current-password" required placeholder="Your password" />
+                </div>
+                <div class="field hidden" id="delAccEmailWrap">
+                  <label for="delAccEmailInput">Confirm Account Email</label>
+                  <input id="delAccEmailInput" type="email" autocomplete="email" placeholder="you@gmail.com" />
+                </div>
+                <div class="field">
+                  <label for="delAccConfirmInput">Type <code>DELETE</code> to confirm</label>
+                  <input id="delAccConfirmInput" type="text" autocomplete="off" required placeholder="DELETE" />
+                </div>
+                <button type="submit" id="deleteAccountBtn" class="btn btn-danger">Permanently Delete Account</button>
+                <div id="delAccStatus" class="status-msg hidden"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

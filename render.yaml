@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: askpage-api
+    runtime: docker
+    plan: standard
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: EMBEDDING_DEVICE
+        value: cpu
+      - key: ALLOW_PASSWORD_SIGNUP_WITH_GOOGLE
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_MODEL
+        value: llama-3.3-70b-versatile
+      - key: GROQ_API_KEY
+        sync: false

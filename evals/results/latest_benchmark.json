@@ -1,0 +1,4092 @@
+{
+  "corpus": {
+    "documents": 12,
+    "chunks": 71
+  },
+  "threshold": 0.25,
+  "modes": [
+    {
+      "mode": "naive",
+      "recall_at_5": 0.8867,
+      "mrr": 0.8383,
+      "faithfulness": 0.6944,
+      "citation_accuracy": 0.4792,
+      "abstention_accuracy": 0.6944,
+      "avg_latency_ms": 99.9,
+      "p95_latency_ms": 128.08,
+      "total_questions": 72
+    },
+    {
+      "mode": "hybrid",
+      "recall_at_5": 0.9467,
+      "mrr": 0.8907,
+      "faithfulness": 0.6944,
+      "citation_accuracy": 0.4861,
+      "abstention_accuracy": 0.6944,
+      "avg_latency_ms": 100.31,
+      "p95_latency_ms": 124.56,
+      "total_questions": 72
+    },
+    {
+      "mode": "hybrid_rerank",
+      "recall_at_5": 0.88,
+      "mrr": 0.95,
+      "faithfulness": 0.8889,
+      "citation_accuracy": 0.7639,
+      "abstention_accuracy": 0.8889,
+      "avg_latency_ms": 3647.81,
+      "p95_latency_ms": 9766.37,
+      "total_questions": 72
+    }
+  ],
+  "details": {
+    "naive": [
+      {
+        "id": "q01",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "aurora_operations_handbook.md:p7",
+          "platform_architecture_faq.md:p2",
+          "aurora_operations_handbook.md:p1",
+          "veritas_migration_guide_v3.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 96.33,
+        "timings": {
+          "embed_ms": 95.6,
+          "retrieve_ms": 0.4,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q02",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "platform_architecture_faq.md:p2",
+          "incident_postmortem_compendium.md:p3",
+          "auroradb_storage_whitepaper.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 91.25,
+        "timings": {
+          "embed_ms": 90.87,
+          "retrieve_ms": 0.21,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q03",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "auroradb_storage_whitepaper.md:p3",
+          "aurora_operations_handbook.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "veritas_migration_guide_v3.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 72.64,
+        "timings": {
+          "embed_ms": 72.26,
+          "retrieve_ms": 0.21,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q04",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p3",
+          "auroradb_storage_whitepaper.md:p3",
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "aurora_operations_handbook.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 77.24,
+        "timings": {
+          "embed_ms": 76.77,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q05",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p2",
+          "pulse_observability_handbook.md:p2",
+          "chronos_scheduler_architecture.md:p5",
+          "aurora_operations_handbook.md:p7",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 82.95,
+        "timings": {
+          "embed_ms": 82.56,
+          "retrieve_ms": 0.2,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q06",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p3",
+          "platform_architecture_faq.md:p4",
+          "auroradb_storage_whitepaper.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 87.58,
+        "timings": {
+          "embed_ms": 87.16,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q07",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "platform_architecture_faq.md:p5",
+          "veritas_migration_guide_v3.md:p2",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 79.27,
+        "timings": {
+          "embed_ms": 78.86,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q08",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "veritas_migration_guide_v3.md:p2",
+          "platform_architecture_faq.md:p1",
+          "incident_postmortem_compendium.md:p6"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 78.57,
+        "timings": {
+          "embed_ms": 78.12,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q09",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p2",
+          "sentinel_gateway_runbook.md:p3",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "veritas_migration_guide_v3.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 92.15,
+        "timings": {
+          "embed_ms": 91.72,
+          "retrieve_ms": 0.21,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q10",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p1",
+          "veritas_migration_guide_v3.md:p2",
+          "platform_architecture_faq.md:p4",
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p3"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 105.15,
+        "timings": {
+          "embed_ms": 104.67,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q11",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p3",
+          "veritas_migration_guide_v3.md:p2",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "pulse_observability_handbook.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 104.91,
+        "timings": {
+          "embed_ms": 104.45,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q12",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p1",
+          "aurora_operations_handbook.md:p2",
+          "helios_gpu_inference_spec.md:p4",
+          "pulse_observability_handbook.md:p4",
+          "pulse_observability_handbook.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 93.99,
+        "timings": {
+          "embed_ms": 93.45,
+          "retrieve_ms": 0.26,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q13",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p2",
+          "helios_gpu_inference_spec.md:p2",
+          "helios_gpu_inference_spec.md:p6",
+          "incident_postmortem_compendium.md:p1",
+          "incident_postmortem_compendium.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 81.59,
+        "timings": {
+          "embed_ms": 81.21,
+          "retrieve_ms": 0.21,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q14",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "incident_postmortem_compendium.md:p1",
+          "meridian_finops_standard.md:p1",
+          "platform_architecture_faq.md:p6",
+          "pulse_observability_handbook.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 74.58,
+        "timings": {
+          "embed_ms": 74.24,
+          "retrieve_ms": 0.21,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q15",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "helios_gpu_inference_spec.md:p3",
+          "sentinel_gateway_runbook.md:p2",
+          "platform_architecture_faq.md:p1",
+          "meridian_finops_standard.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 105.75,
+        "timings": {
+          "embed_ms": 105.34,
+          "retrieve_ms": 0.21,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q16",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p2",
+          "platform_architecture_faq.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "pulse_observability_handbook.md:p3",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 92.47,
+        "timings": {
+          "embed_ms": 92.12,
+          "retrieve_ms": 0.2,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q17",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p1",
+          "auroradb_storage_whitepaper.md:p2",
+          "helios_gpu_inference_spec.md:p2",
+          "eval_reranking_spec.md:p1",
+          "aurora_operations_handbook.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 109.61,
+        "timings": {
+          "embed_ms": 109.16,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q18",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "aurora_operations_handbook.md:p7",
+          "veritas_migration_guide_v3.md:p1",
+          "aurora_operations_handbook.md:p1",
+          "incident_postmortem_compendium.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 101.9,
+        "timings": {
+          "embed_ms": 101.4,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q19",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p3",
+          "incident_postmortem_compendium.md:p1",
+          "veritas_migration_guide_v3.md:p2",
+          "sentinel_gateway_runbook.md:p1",
+          "platform_architecture_faq.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 116.56,
+        "timings": {
+          "embed_ms": 116.05,
+          "retrieve_ms": 0.26,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q20",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "platform_architecture_faq.md:p6",
+          "auroradb_storage_whitepaper.md:p2",
+          "aurora_operations_handbook.md:p1",
+          "eval_reranking_spec.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 128.08,
+        "timings": {
+          "embed_ms": 127.52,
+          "retrieve_ms": 0.29,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q21",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p2",
+          "meridian_finops_standard.md:p1",
+          "chronos_scheduler_architecture.md:p3",
+          "obsidian_iam_security_policy.md:p4",
+          "obsidian_iam_security_policy.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 97.25,
+        "timings": {
+          "embed_ms": 96.76,
+          "retrieve_ms": 0.24,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q22",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "veritas_migration_guide_v3.md:p2",
+          "eval_reranking_spec.md:p1",
+          "incident_postmortem_compendium.md:p6"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 106.51,
+        "timings": {
+          "embed_ms": 105.43,
+          "retrieve_ms": 0.62,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q23",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p6",
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "aurora_operations_handbook.md:p1",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 97.06,
+        "timings": {
+          "embed_ms": 96.61,
+          "retrieve_ms": 0.24,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q24",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "veritas_migration_guide_v3.md:p2",
+          "meridian_finops_standard.md:p1",
+          "platform_architecture_faq.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 75.45,
+        "timings": {
+          "embed_ms": 75.08,
+          "retrieve_ms": 0.21,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q25",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "chronos_scheduler_architecture.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "obsidian_iam_security_policy.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 89.3,
+        "timings": {
+          "embed_ms": 88.9,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q26",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p1",
+          "incident_postmortem_compendium.md:p1",
+          "platform_architecture_faq.md:p5",
+          "veritas_migration_guide_v3.md:p2",
+          "platform_architecture_faq.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 96.92,
+        "timings": {
+          "embed_ms": 96.38,
+          "retrieve_ms": 0.29,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q27",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "veritas_migration_guide_v3.md:p1",
+          "aurora_operations_handbook.md:p2",
+          "platform_architecture_faq.md:p2",
+          "auroradb_storage_whitepaper.md:p3"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 94.06,
+        "timings": {
+          "embed_ms": 93.57,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q28",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "platform_architecture_faq.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "platform_architecture_faq.md:p6",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 84.65,
+        "timings": {
+          "embed_ms": 84.32,
+          "retrieve_ms": 0.21,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q29",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p1",
+          "auroradb_storage_whitepaper.md:p3",
+          "chronos_scheduler_architecture.md:p5",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p3"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 78.21,
+        "timings": {
+          "embed_ms": 77.72,
+          "retrieve_ms": 0.26,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q30",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "platform_architecture_faq.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "aurora_operations_handbook.md:p1",
+          "sentinel_gateway_runbook.md:p3"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 96.75,
+        "timings": {
+          "embed_ms": 96.39,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q31",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "aurora_operations_handbook.md:p7",
+          "aurora_operations_handbook.md:p1",
+          "platform_architecture_faq.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 88.03,
+        "timings": {
+          "embed_ms": 87.54,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q32",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p2",
+          "platform_architecture_faq.md:p4",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "platform_architecture_faq.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 77.63,
+        "timings": {
+          "embed_ms": 77.19,
+          "retrieve_ms": 0.24,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q33",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "platform_architecture_faq.md:p2",
+          "aurora_operations_handbook.md:p5",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 89.68,
+        "timings": {
+          "embed_ms": 89.27,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q34",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p3",
+          "auroradb_storage_whitepaper.md:p3",
+          "auroradb_storage_whitepaper.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "incident_postmortem_compendium.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 110.26,
+        "timings": {
+          "embed_ms": 109.73,
+          "retrieve_ms": 0.29,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q35",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p2",
+          "auroradb_storage_whitepaper.md:p1",
+          "auroradb_storage_whitepaper.md:p3",
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 85.49,
+        "timings": {
+          "embed_ms": 85.0,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q36",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p2",
+          "incident_postmortem_compendium.md:p2",
+          "chronos_scheduler_architecture.md:p1",
+          "chronos_scheduler_architecture.md:p1",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 75.68,
+        "timings": {
+          "embed_ms": 75.24,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q37",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p4",
+          "chronos_scheduler_architecture.md:p3",
+          "chronos_scheduler_architecture.md:p2",
+          "incident_postmortem_compendium.md:p2",
+          "chronos_scheduler_architecture.md:p5"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 96.9,
+        "timings": {
+          "embed_ms": 96.42,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q38",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p4",
+          "obsidian_iam_security_policy.md:p1",
+          "obsidian_iam_security_policy.md:p1",
+          "platform_architecture_faq.md:p1",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 107.25,
+        "timings": {
+          "embed_ms": 106.83,
+          "retrieve_ms": 0.26,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q39",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "obsidian_iam_security_policy.md:p1",
+          "obsidian_iam_security_policy.md:p1",
+          "platform_architecture_faq.md:p1",
+          "incident_postmortem_compendium.md:p4",
+          "chronos_scheduler_architecture.md:p3"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 103.67,
+        "timings": {
+          "embed_ms": 103.23,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q40",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p2",
+          "pulse_observability_handbook.md:p1",
+          "aurora_operations_handbook.md:p3",
+          "sentinel_gateway_runbook.md:p3",
+          "pulse_observability_handbook.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 103.66,
+        "timings": {
+          "embed_ms": 103.29,
+          "retrieve_ms": 0.21,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q41",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p1",
+          "incident_postmortem_compendium.md:p5",
+          "helios_gpu_inference_spec.md:p5",
+          "helios_gpu_inference_spec.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 95.6,
+        "timings": {
+          "embed_ms": 95.12,
+          "retrieve_ms": 0.27,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q42",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p4",
+          "auroradb_storage_whitepaper.md:p3",
+          "pulse_observability_handbook.md:p3",
+          "incident_postmortem_compendium.md:p1",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 118.67,
+        "timings": {
+          "embed_ms": 118.28,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q43",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p2",
+          "chronos_scheduler_architecture.md:p1",
+          "chronos_scheduler_architecture.md:p2",
+          "veritas_migration_guide_v3.md:p4",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 99.72,
+        "timings": {
+          "embed_ms": 99.31,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q44",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p2",
+          "platform_architecture_faq.md:p4",
+          "platform_architecture_faq.md:p6",
+          "helios_gpu_inference_spec.md:p3",
+          "incident_postmortem_compendium.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 102.74,
+        "timings": {
+          "embed_ms": 102.27,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q45",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p2",
+          "sentinel_gateway_runbook.md:p3",
+          "chronos_scheduler_architecture.md:p1",
+          "platform_architecture_faq.md:p4",
+          "chronos_scheduler_architecture.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 91.42,
+        "timings": {
+          "embed_ms": 90.95,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q46",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p5",
+          "incident_postmortem_compendium.md:p5",
+          "helios_gpu_inference_spec.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 117.58,
+        "timings": {
+          "embed_ms": 117.14,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q47",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p2",
+          "obsidian_iam_security_policy.md:p1",
+          "platform_architecture_faq.md:p1",
+          "aurora_operations_handbook.md:p4",
+          "obsidian_iam_security_policy.md:p4"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 97.51,
+        "timings": {
+          "embed_ms": 97.04,
+          "retrieve_ms": 0.26,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q48",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p6",
+          "incident_postmortem_compendium.md:p2",
+          "platform_architecture_faq.md:p4",
+          "pulse_observability_handbook.md:p1",
+          "chronos_scheduler_architecture.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 89.41,
+        "timings": {
+          "embed_ms": 89.03,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q49",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p5",
+          "chronos_scheduler_architecture.md:p6",
+          "chronos_scheduler_architecture.md:p2",
+          "aurora_operations_handbook.md:p5",
+          "sentinel_gateway_runbook.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 86.96,
+        "timings": {
+          "embed_ms": 86.35,
+          "retrieve_ms": 0.33,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q50",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p3",
+          "aurora_operations_handbook.md:p3",
+          "aurora_operations_handbook.md:p6",
+          "chronos_scheduler_architecture.md:p5",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 113.49,
+        "timings": {
+          "embed_ms": 113.09,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q51",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "obsidian_iam_security_policy.md:p2",
+          "obsidian_iam_security_policy.md:p5",
+          "incident_postmortem_compendium.md:p4",
+          "aurora_operations_handbook.md:p3",
+          "obsidian_iam_security_policy.md:p3"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 90.43,
+        "timings": {
+          "embed_ms": 89.93,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q52",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p6",
+          "helios_gpu_inference_spec.md:p4",
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p2",
+          "helios_gpu_inference_spec.md:p5"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 95.44,
+        "timings": {
+          "embed_ms": 95.04,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q53",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p6",
+          "veritas_migration_guide_v3.md:p1",
+          "chronos_scheduler_architecture.md:p5",
+          "aurora_operations_handbook.md:p2",
+          "aurora_operations_handbook.md:p7"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 89.73,
+        "timings": {
+          "embed_ms": 89.32,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q54",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p6",
+          "pulse_observability_handbook.md:p4",
+          "meridian_finops_standard.md:p1",
+          "pulse_observability_handbook.md:p1",
+          "aurora_operations_handbook.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 116.52,
+        "timings": {
+          "embed_ms": 116.08,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q55",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p5",
+          "aurora_operations_handbook.md:p1",
+          "chronos_scheduler_architecture.md:p4",
+          "incident_postmortem_compendium.md:p3",
+          "pulse_observability_handbook.md:p4"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 106.57,
+        "timings": {
+          "embed_ms": 106.12,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q56",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p5",
+          "aurora_operations_handbook.md:p6",
+          "incident_postmortem_compendium.md:p6",
+          "incident_postmortem_compendium.md:p1",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 96.76,
+        "timings": {
+          "embed_ms": 96.31,
+          "retrieve_ms": 0.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q57",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p4",
+          "aurora_operations_handbook.md:p5",
+          "helios_gpu_inference_spec.md:p2",
+          "pulse_observability_handbook.md:p4",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 96.09,
+        "timings": {
+          "embed_ms": 95.68,
+          "retrieve_ms": 0.24,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q58",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p5",
+          "chronos_scheduler_architecture.md:p2",
+          "incident_postmortem_compendium.md:p2",
+          "aurora_operations_handbook.md:p7",
+          "platform_architecture_faq.md:p4"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 127.74,
+        "timings": {
+          "embed_ms": 127.22,
+          "retrieve_ms": 0.26,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q59",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p3",
+          "aurora_operations_handbook.md:p4",
+          "auroradb_storage_whitepaper.md:p1",
+          "platform_architecture_faq.md:p2",
+          "veritas_migration_guide_v3.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 114.7,
+        "timings": {
+          "embed_ms": 114.23,
+          "retrieve_ms": 0.26,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q60",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p5",
+          "aurora_operations_handbook.md:p2",
+          "platform_architecture_faq.md:p5",
+          "pulse_observability_handbook.md:p4",
+          "chronos_scheduler_architecture.md:p5"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 241.82,
+        "timings": {
+          "embed_ms": 241.38,
+          "retrieve_ms": 0.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q61",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p4",
+          "helios_gpu_inference_spec.md:p3",
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 84.57,
+        "timings": {
+          "embed_ms": 84.2,
+          "retrieve_ms": 0.24,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q62",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p2",
+          "platform_architecture_faq.md:p6",
+          "aurora_operations_handbook.md:p1",
+          "incident_postmortem_compendium.md:p2",
+          "platform_architecture_faq.md:p4"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 87.08,
+        "timings": {
+          "embed_ms": 86.65,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q63",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "obsidian_iam_security_policy.md:p1",
+          "platform_architecture_faq.md:p6",
+          "platform_architecture_faq.md:p1",
+          "obsidian_iam_security_policy.md:p1",
+          "platform_architecture_faq.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 80.59,
+        "timings": {
+          "embed_ms": 80.22,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q64",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p4",
+          "pulse_observability_handbook.md:p2",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p3",
+          "chronos_scheduler_architecture.md:p5"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 101.58,
+        "timings": {
+          "embed_ms": 101.17,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q65",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p2",
+          "aurora_operations_handbook.md:p1",
+          "aurora_operations_handbook.md:p5",
+          "incident_postmortem_compendium.md:p3",
+          "incident_postmortem_compendium.md:p4"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 127.62,
+        "timings": {
+          "embed_ms": 127.12,
+          "retrieve_ms": 0.24,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q66",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p4",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "helios_gpu_inference_spec.md:p6",
+          "platform_architecture_faq.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 136.84,
+        "timings": {
+          "embed_ms": 136.32,
+          "retrieve_ms": 0.28,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q67",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p4",
+          "veritas_migration_guide_v3.md:p2",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "platform_architecture_faq.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 113.09,
+        "timings": {
+          "embed_ms": 112.67,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q68",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p1",
+          "platform_architecture_faq.md:p3",
+          "platform_architecture_faq.md:p5",
+          "sentinel_gateway_runbook.md:p1",
+          "veritas_migration_guide_v3.md:p4"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 156.55,
+        "timings": {
+          "embed_ms": 156.03,
+          "retrieve_ms": 0.27,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q69",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "incident_postmortem_compendium.md:p4",
+          "sentinel_gateway_runbook.md:p3",
+          "pulse_observability_handbook.md:p5"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 99.8,
+        "timings": {
+          "embed_ms": 99.39,
+          "retrieve_ms": 0.24,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q70",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p2",
+          "aurora_operations_handbook.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "incident_postmortem_compendium.md:p4",
+          "veritas_migration_guide_v3.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 92.32,
+        "timings": {
+          "embed_ms": 91.9,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q71",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p3",
+          "aurora_operations_handbook.md:p1",
+          "sentinel_gateway_runbook.md:p3",
+          "pulse_observability_handbook.md:p2",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 99.78,
+        "timings": {
+          "embed_ms": 99.36,
+          "retrieve_ms": 0.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q72",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p5",
+          "helios_gpu_inference_spec.md:p2",
+          "helios_gpu_inference_spec.md:p4",
+          "helios_gpu_inference_spec.md:p1",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 97.09,
+        "timings": {
+          "embed_ms": 96.62,
+          "retrieve_ms": 0.26,
+          "rerank_ms": 0.0
+        }
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "q01",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "veritas_migration_guide_v3.md:p1",
+          "aurora_operations_handbook.md:p7",
+          "aurora_operations_handbook.md:p1",
+          "platform_architecture_faq.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 127.26,
+        "timings": {
+          "embed_ms": 124.94,
+          "retrieve_ms": 1.97,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q02",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "platform_architecture_faq.md:p4"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 106.1,
+        "timings": {
+          "embed_ms": 104.56,
+          "retrieve_ms": 1.34,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q03",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "veritas_migration_guide_v3.md:p1",
+          "incident_postmortem_compendium.md:p6",
+          "platform_architecture_faq.md:p4"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 82.76,
+        "timings": {
+          "embed_ms": 81.23,
+          "retrieve_ms": 1.31,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q04",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "platform_architecture_faq.md:p4",
+          "veritas_migration_guide_v3.md:p3",
+          "sentinel_gateway_runbook.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 108.0,
+        "timings": {
+          "embed_ms": 105.84,
+          "retrieve_ms": 1.59,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q05",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p2",
+          "chronos_scheduler_architecture.md:p5",
+          "eval_reranking_spec.md:p1",
+          "aurora_operations_handbook.md:p7",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 109.09,
+        "timings": {
+          "embed_ms": 107.13,
+          "retrieve_ms": 1.7,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q06",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p3",
+          "auroradb_storage_whitepaper.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "platform_architecture_faq.md:p4",
+          "platform_architecture_faq.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 105.54,
+        "timings": {
+          "embed_ms": 104.14,
+          "retrieve_ms": 1.2,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q07",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "incident_postmortem_compendium.md:p1",
+          "veritas_migration_guide_v3.md:p2",
+          "platform_architecture_faq.md:p5"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 92.9,
+        "timings": {
+          "embed_ms": 91.51,
+          "retrieve_ms": 1.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q08",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "veritas_migration_guide_v3.md:p2",
+          "platform_architecture_faq.md:p4",
+          "obsidian_iam_security_policy.md:p4"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 84.08,
+        "timings": {
+          "embed_ms": 82.46,
+          "retrieve_ms": 1.41,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q09",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p2",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "platform_architecture_faq.md:p4",
+          "aurora_operations_handbook.md:p3"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 76.36,
+        "timings": {
+          "embed_ms": 74.92,
+          "retrieve_ms": 1.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q10",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p4",
+          "incident_postmortem_compendium.md:p1",
+          "veritas_migration_guide_v3.md:p2",
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 103.17,
+        "timings": {
+          "embed_ms": 101.65,
+          "retrieve_ms": 1.34,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q11",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p3",
+          "veritas_migration_guide_v3.md:p2",
+          "pulse_observability_handbook.md:p2",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 101.4,
+        "timings": {
+          "embed_ms": 99.92,
+          "retrieve_ms": 1.28,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q12",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p1",
+          "aurora_operations_handbook.md:p2",
+          "meridian_finops_standard.md:p1",
+          "pulse_observability_handbook.md:p1",
+          "veritas_migration_guide_v3.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 93.81,
+        "timings": {
+          "embed_ms": 91.88,
+          "retrieve_ms": 1.61,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q13",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p2",
+          "helios_gpu_inference_spec.md:p2",
+          "incident_postmortem_compendium.md:p1",
+          "helios_gpu_inference_spec.md:p6",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 81.46,
+        "timings": {
+          "embed_ms": 79.76,
+          "retrieve_ms": 1.53,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q14",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "meridian_finops_standard.md:p1",
+          "pulse_observability_handbook.md:p4",
+          "incident_postmortem_compendium.md:p6",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 71.37,
+        "timings": {
+          "embed_ms": 70.16,
+          "retrieve_ms": 1.03,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q15",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "sentinel_gateway_runbook.md:p2",
+          "meridian_finops_standard.md:p1",
+          "helios_gpu_inference_spec.md:p3",
+          "helios_gpu_inference_spec.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 103.25,
+        "timings": {
+          "embed_ms": 101.56,
+          "retrieve_ms": 1.47,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q16",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p2",
+          "platform_architecture_faq.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "obsidian_iam_security_policy.md:p4",
+          "obsidian_iam_security_policy.md:p5"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 90.44,
+        "timings": {
+          "embed_ms": 88.58,
+          "retrieve_ms": 1.64,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q17",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p1",
+          "auroradb_storage_whitepaper.md:p2",
+          "eval_reranking_spec.md:p1",
+          "aurora_operations_handbook.md:p2",
+          "veritas_migration_guide_v3.md:p5"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 118.1,
+        "timings": {
+          "embed_ms": 115.81,
+          "retrieve_ms": 1.98,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q18",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "aurora_operations_handbook.md:p7",
+          "incident_postmortem_compendium.md:p3",
+          "aurora_operations_handbook.md:p1",
+          "veritas_migration_guide_v3.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 104.87,
+        "timings": {
+          "embed_ms": 103.17,
+          "retrieve_ms": 1.49,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q19",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p3",
+          "sentinel_gateway_runbook.md:p1",
+          "pulse_observability_handbook.md:p2",
+          "chronos_scheduler_architecture.md:p2",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 110.73,
+        "timings": {
+          "embed_ms": 108.59,
+          "retrieve_ms": 1.89,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q20",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p2",
+          "eval_reranking_spec.md:p2",
+          "platform_architecture_faq.md:p6",
+          "aurora_operations_handbook.md:p3",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 104.63,
+        "timings": {
+          "embed_ms": 102.91,
+          "retrieve_ms": 1.51,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q21",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p2",
+          "meridian_finops_standard.md:p1",
+          "pulse_observability_handbook.md:p6",
+          "obsidian_iam_security_policy.md:p1",
+          "chronos_scheduler_architecture.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 103.54,
+        "timings": {
+          "embed_ms": 101.84,
+          "retrieve_ms": 1.51,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q22",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p1",
+          "platform_architecture_faq.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p2",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 95.28,
+        "timings": {
+          "embed_ms": 93.42,
+          "retrieve_ms": 1.65,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q23",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "platform_architecture_faq.md:p2",
+          "platform_architecture_faq.md:p1",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 92.48,
+        "timings": {
+          "embed_ms": 90.95,
+          "retrieve_ms": 1.28,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q24",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "veritas_migration_guide_v3.md:p2",
+          "platform_architecture_faq.md:p1",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 73.13,
+        "timings": {
+          "embed_ms": 71.79,
+          "retrieve_ms": 1.18,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q25",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "obsidian_iam_security_policy.md:p1",
+          "obsidian_iam_security_policy.md:p2",
+          "sentinel_gateway_runbook.md:p1",
+          "helios_gpu_inference_spec.md:p6"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 76.71,
+        "timings": {
+          "embed_ms": 75.08,
+          "retrieve_ms": 1.51,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q26",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p1",
+          "platform_architecture_faq.md:p1",
+          "platform_architecture_faq.md:p4",
+          "sentinel_gateway_runbook.md:p1",
+          "veritas_migration_guide_v3.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 91.77,
+        "timings": {
+          "embed_ms": 90.37,
+          "retrieve_ms": 1.22,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q27",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "auroradb_storage_whitepaper.md:p2",
+          "platform_architecture_faq.md:p6",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 115.11,
+        "timings": {
+          "embed_ms": 113.47,
+          "retrieve_ms": 1.39,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q28",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "platform_architecture_faq.md:p3",
+          "sentinel_gateway_runbook.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "chronos_scheduler_architecture.md:p4"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 82.17,
+        "timings": {
+          "embed_ms": 80.75,
+          "retrieve_ms": 1.3,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q29",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p1",
+          "chronos_scheduler_architecture.md:p5",
+          "veritas_migration_guide_v3.md:p2",
+          "chronos_scheduler_architecture.md:p2",
+          "sentinel_gateway_runbook.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 99.5,
+        "timings": {
+          "embed_ms": 97.89,
+          "retrieve_ms": 1.43,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q30",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p3",
+          "pulse_observability_handbook.md:p1",
+          "veritas_migration_guide_v3.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 114.58,
+        "timings": {
+          "embed_ms": 113.01,
+          "retrieve_ms": 1.39,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q31",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "veritas_migration_guide_v3.md:p1",
+          "platform_architecture_faq.md:p2",
+          "veritas_migration_guide_v3.md:p5"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 124.56,
+        "timings": {
+          "embed_ms": 122.59,
+          "retrieve_ms": 1.66,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q32",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p2",
+          "platform_architecture_faq.md:p4",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 101.4,
+        "timings": {
+          "embed_ms": 99.92,
+          "retrieve_ms": 1.28,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q33",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "aurora_operations_handbook.md:p5",
+          "aurora_operations_handbook.md:p7",
+          "veritas_migration_guide_v3.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 110.1,
+        "timings": {
+          "embed_ms": 108.67,
+          "retrieve_ms": 1.26,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q34",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p3",
+          "auroradb_storage_whitepaper.md:p1",
+          "platform_architecture_faq.md:p4",
+          "auroradb_storage_whitepaper.md:p1",
+          "pulse_observability_handbook.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 120.74,
+        "timings": {
+          "embed_ms": 119.52,
+          "retrieve_ms": 1.09,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q35",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p2",
+          "aurora_operations_handbook.md:p5",
+          "aurora_operations_handbook.md:p6",
+          "aurora_operations_handbook.md:p1",
+          "veritas_migration_guide_v3.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 78.38,
+        "timings": {
+          "embed_ms": 76.96,
+          "retrieve_ms": 1.25,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q36",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p2",
+          "incident_postmortem_compendium.md:p2",
+          "chronos_scheduler_architecture.md:p1",
+          "veritas_migration_guide_v3.md:p5",
+          "chronos_scheduler_architecture.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 83.29,
+        "timings": {
+          "embed_ms": 81.93,
+          "retrieve_ms": 1.19,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q37",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p3",
+          "chronos_scheduler_architecture.md:p4",
+          "incident_postmortem_compendium.md:p2",
+          "chronos_scheduler_architecture.md:p2",
+          "chronos_scheduler_architecture.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 88.99,
+        "timings": {
+          "embed_ms": 87.49,
+          "retrieve_ms": 1.32,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q38",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p4",
+          "obsidian_iam_security_policy.md:p1",
+          "obsidian_iam_security_policy.md:p1",
+          "platform_architecture_faq.md:p1",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 81.28,
+        "timings": {
+          "embed_ms": 79.93,
+          "retrieve_ms": 1.23,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q39",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "obsidian_iam_security_policy.md:p1",
+          "platform_architecture_faq.md:p1",
+          "obsidian_iam_security_policy.md:p3",
+          "obsidian_iam_security_policy.md:p4",
+          "meridian_finops_standard.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 82.3,
+        "timings": {
+          "embed_ms": 80.9,
+          "retrieve_ms": 1.27,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q40",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p2",
+          "pulse_observability_handbook.md:p1",
+          "pulse_observability_handbook.md:p1",
+          "platform_architecture_faq.md:p6",
+          "helios_gpu_inference_spec.md:p5"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 95.25,
+        "timings": {
+          "embed_ms": 93.81,
+          "retrieve_ms": 1.29,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q41",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p1",
+          "incident_postmortem_compendium.md:p5",
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p2",
+          "helios_gpu_inference_spec.md:p5"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 83.15,
+        "timings": {
+          "embed_ms": 81.72,
+          "retrieve_ms": 1.26,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q42",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p4",
+          "pulse_observability_handbook.md:p3",
+          "auroradb_storage_whitepaper.md:p3",
+          "pulse_observability_handbook.md:p4",
+          "incident_postmortem_compendium.md:p6"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 94.81,
+        "timings": {
+          "embed_ms": 92.44,
+          "retrieve_ms": 2.19,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q43",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p2",
+          "veritas_migration_guide_v3.md:p4",
+          "chronos_scheduler_architecture.md:p1",
+          "chronos_scheduler_architecture.md:p2",
+          "platform_architecture_faq.md:p5"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 94.84,
+        "timings": {
+          "embed_ms": 93.18,
+          "retrieve_ms": 1.5,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q44",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p2",
+          "helios_gpu_inference_spec.md:p3",
+          "platform_architecture_faq.md:p6",
+          "chronos_scheduler_architecture.md:p5",
+          "incident_postmortem_compendium.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 131.69,
+        "timings": {
+          "embed_ms": 129.95,
+          "retrieve_ms": 1.56,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q45",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p2",
+          "chronos_scheduler_architecture.md:p1",
+          "sentinel_gateway_runbook.md:p2",
+          "auroradb_storage_whitepaper.md:p3",
+          "pulse_observability_handbook.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 115.99,
+        "timings": {
+          "embed_ms": 114.09,
+          "retrieve_ms": 1.66,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q46",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p5",
+          "helios_gpu_inference_spec.md:p2",
+          "helios_gpu_inference_spec.md:p3"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 127.7,
+        "timings": {
+          "embed_ms": 125.63,
+          "retrieve_ms": 1.81,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q47",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p2",
+          "obsidian_iam_security_policy.md:p4",
+          "obsidian_iam_security_policy.md:p1",
+          "incident_postmortem_compendium.md:p4",
+          "pulse_observability_handbook.md:p3"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 113.42,
+        "timings": {
+          "embed_ms": 111.69,
+          "retrieve_ms": 1.55,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q48",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p2",
+          "incident_postmortem_compendium.md:p6",
+          "pulse_observability_handbook.md:p5",
+          "meridian_finops_standard.md:p1",
+          "aurora_operations_handbook.md:p4"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 99.92,
+        "timings": {
+          "embed_ms": 98.37,
+          "retrieve_ms": 1.36,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q49",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p5",
+          "chronos_scheduler_architecture.md:p6",
+          "chronos_scheduler_architecture.md:p2",
+          "veritas_migration_guide_v3.md:p4",
+          "aurora_operations_handbook.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 90.27,
+        "timings": {
+          "embed_ms": 88.62,
+          "retrieve_ms": 1.46,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q50",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p3",
+          "aurora_operations_handbook.md:p6",
+          "aurora_operations_handbook.md:p3",
+          "chronos_scheduler_architecture.md:p5",
+          "helios_gpu_inference_spec.md:p6"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 107.12,
+        "timings": {
+          "embed_ms": 104.81,
+          "retrieve_ms": 2.01,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q51",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "obsidian_iam_security_policy.md:p2",
+          "obsidian_iam_security_policy.md:p5",
+          "aurora_operations_handbook.md:p3",
+          "obsidian_iam_security_policy.md:p3",
+          "incident_postmortem_compendium.md:p4"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 95.64,
+        "timings": {
+          "embed_ms": 94.12,
+          "retrieve_ms": 1.33,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q52",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p6",
+          "helios_gpu_inference_spec.md:p4",
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p5",
+          "sentinel_gateway_runbook.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 98.02,
+        "timings": {
+          "embed_ms": 96.53,
+          "retrieve_ms": 1.34,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q53",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p6",
+          "chronos_scheduler_architecture.md:p5",
+          "meridian_finops_standard.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 95.14,
+        "timings": {
+          "embed_ms": 93.58,
+          "retrieve_ms": 1.41,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q54",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p6",
+          "meridian_finops_standard.md:p1",
+          "pulse_observability_handbook.md:p1",
+          "meridian_finops_standard.md:p2",
+          "aurora_operations_handbook.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 95.82,
+        "timings": {
+          "embed_ms": 93.81,
+          "retrieve_ms": 1.79,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q55",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p5",
+          "chronos_scheduler_architecture.md:p4",
+          "pulse_observability_handbook.md:p4",
+          "obsidian_iam_security_policy.md:p4",
+          "aurora_operations_handbook.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 106.21,
+        "timings": {
+          "embed_ms": 104.54,
+          "retrieve_ms": 1.5,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q56",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p5",
+          "aurora_operations_handbook.md:p6",
+          "incident_postmortem_compendium.md:p1",
+          "incident_postmortem_compendium.md:p6",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 102.31,
+        "timings": {
+          "embed_ms": 100.62,
+          "retrieve_ms": 1.54,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q57",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p4",
+          "helios_gpu_inference_spec.md:p2",
+          "aurora_operations_handbook.md:p5",
+          "platform_architecture_faq.md:p5",
+          "pulse_observability_handbook.md:p4"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 113.52,
+        "timings": {
+          "embed_ms": 111.77,
+          "retrieve_ms": 1.58,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q58",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p5",
+          "chronos_scheduler_architecture.md:p2",
+          "obsidian_iam_security_policy.md:p4",
+          "chronos_scheduler_architecture.md:p1",
+          "veritas_migration_guide_v3.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 116.04,
+        "timings": {
+          "embed_ms": 113.68,
+          "retrieve_ms": 2.14,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q59",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p3",
+          "aurora_operations_handbook.md:p4",
+          "incident_postmortem_compendium.md:p1",
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 113.55,
+        "timings": {
+          "embed_ms": 111.61,
+          "retrieve_ms": 1.74,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q60",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p5",
+          "aurora_operations_handbook.md:p2",
+          "platform_architecture_faq.md:p5",
+          "veritas_migration_guide_v3.md:p4",
+          "chronos_scheduler_architecture.md:p4"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 109.7,
+        "timings": {
+          "embed_ms": 108.05,
+          "retrieve_ms": 1.47,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q61",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p4",
+          "helios_gpu_inference_spec.md:p3",
+          "helios_gpu_inference_spec.md:p1",
+          "platform_architecture_faq.md:p3",
+          "helios_gpu_inference_spec.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 88.55,
+        "timings": {
+          "embed_ms": 87.11,
+          "retrieve_ms": 1.29,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q62",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p2",
+          "aurora_operations_handbook.md:p5",
+          "chronos_scheduler_architecture.md:p1",
+          "platform_architecture_faq.md:p5",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 91.48,
+        "timings": {
+          "embed_ms": 89.54,
+          "retrieve_ms": 1.72,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q63",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "obsidian_iam_security_policy.md:p1",
+          "obsidian_iam_security_policy.md:p1",
+          "platform_architecture_faq.md:p1",
+          "platform_architecture_faq.md:p6",
+          "incident_postmortem_compendium.md:p4"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 105.07,
+        "timings": {
+          "embed_ms": 103.44,
+          "retrieve_ms": 1.43,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q64",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p2",
+          "aurora_operations_handbook.md:p4",
+          "sentinel_gateway_runbook.md:p3",
+          "incident_postmortem_compendium.md:p1",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 118.47,
+        "timings": {
+          "embed_ms": 116.54,
+          "retrieve_ms": 1.7,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q65",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p2",
+          "aurora_operations_handbook.md:p1",
+          "aurora_operations_handbook.md:p5",
+          "incident_postmortem_compendium.md:p3",
+          "incident_postmortem_compendium.md:p4"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 117.61,
+        "timings": {
+          "embed_ms": 115.3,
+          "retrieve_ms": 2.01,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q66",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p4",
+          "incident_postmortem_compendium.md:p1",
+          "obsidian_iam_security_policy.md:p6",
+          "sentinel_gateway_runbook.md:p3",
+          "sentinel_gateway_runbook.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 115.94,
+        "timings": {
+          "embed_ms": 114.3,
+          "retrieve_ms": 1.47,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q67",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p4",
+          "veritas_migration_guide_v3.md:p2",
+          "incident_postmortem_compendium.md:p1",
+          "sentinel_gateway_runbook.md:p1",
+          "sentinel_gateway_runbook.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 120.95,
+        "timings": {
+          "embed_ms": 119.12,
+          "retrieve_ms": 1.65,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q68",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p1",
+          "platform_architecture_faq.md:p3",
+          "platform_architecture_faq.md:p1",
+          "incident_postmortem_compendium.md:p6",
+          "chronos_scheduler_architecture.md:p4"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 113.44,
+        "timings": {
+          "embed_ms": 111.46,
+          "retrieve_ms": 1.81,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q69",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "sentinel_gateway_runbook.md:p3",
+          "incident_postmortem_compendium.md:p4",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 73.86,
+        "timings": {
+          "embed_ms": 72.68,
+          "retrieve_ms": 1.04,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q70",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p2",
+          "auroradb_storage_whitepaper.md:p1",
+          "helios_gpu_inference_spec.md:p6",
+          "aurora_operations_handbook.md:p1",
+          "chronos_scheduler_architecture.md:p4"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 99.58,
+        "timings": {
+          "embed_ms": 97.67,
+          "retrieve_ms": 1.63,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q71",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p3",
+          "aurora_operations_handbook.md:p1",
+          "sentinel_gateway_runbook.md:p3",
+          "incident_postmortem_compendium.md:p1",
+          "chronos_scheduler_architecture.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 92.02,
+        "timings": {
+          "embed_ms": 90.51,
+          "retrieve_ms": 1.33,
+          "rerank_ms": 0.0
+        }
+      },
+      {
+        "id": "q72",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p5",
+          "helios_gpu_inference_spec.md:p2",
+          "helios_gpu_inference_spec.md:p4",
+          "incident_postmortem_compendium.md:p4",
+          "platform_architecture_faq.md:p6"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 94.61,
+        "timings": {
+          "embed_ms": 93.18,
+          "retrieve_ms": 1.27,
+          "rerank_ms": 0.0
+        }
+      }
+    ],
+    "hybrid_rerank": [
+      {
+        "id": "q01",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "veritas_migration_guide_v3.md:p1",
+          "incident_postmortem_compendium.md:p3"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 2434.29,
+        "timings": {
+          "embed_ms": 95.39,
+          "retrieve_ms": 1.43,
+          "rerank_ms": 2337.11
+        }
+      },
+      {
+        "id": "q02",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2377.22,
+        "timings": {
+          "embed_ms": 87.26,
+          "retrieve_ms": 1.4,
+          "rerank_ms": 2288.37
+        }
+      },
+      {
+        "id": "q03",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "incident_postmortem_compendium.md:p3"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 7335.35,
+        "timings": {
+          "embed_ms": 79.01,
+          "retrieve_ms": 1.0,
+          "rerank_ms": 7254.24
+        }
+      },
+      {
+        "id": "q04",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 7378.23,
+        "timings": {
+          "embed_ms": 394.7,
+          "retrieve_ms": 6.4,
+          "rerank_ms": 6976.86
+        }
+      },
+      {
+        "id": "q05",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2684.74,
+        "timings": {
+          "embed_ms": 83.98,
+          "retrieve_ms": 1.5,
+          "rerank_ms": 2599.04
+        }
+      },
+      {
+        "id": "q06",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2794.21,
+        "timings": {
+          "embed_ms": 95.09,
+          "retrieve_ms": 1.29,
+          "rerank_ms": 2697.65
+        }
+      },
+      {
+        "id": "q07",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p1",
+          "veritas_migration_guide_v3.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3293.32,
+        "timings": {
+          "embed_ms": 87.88,
+          "retrieve_ms": 1.25,
+          "rerank_ms": 3202.76
+        }
+      },
+      {
+        "id": "q08",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p1",
+          "incident_postmortem_compendium.md:p1",
+          "veritas_migration_guide_v3.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 9210.57,
+        "timings": {
+          "embed_ms": 360.39,
+          "retrieve_ms": 6.25,
+          "rerank_ms": 8842.84
+        }
+      },
+      {
+        "id": "q09",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3287.97,
+        "timings": {
+          "embed_ms": 400.11,
+          "retrieve_ms": 8.2,
+          "rerank_ms": 2879.38
+        }
+      },
+      {
+        "id": "q10",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p4",
+          "sentinel_gateway_runbook.md:p2",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 4427.14,
+        "timings": {
+          "embed_ms": 85.45,
+          "retrieve_ms": 1.61,
+          "rerank_ms": 4339.14
+        }
+      },
+      {
+        "id": "q11",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 7659.88,
+        "timings": {
+          "embed_ms": 410.23,
+          "retrieve_ms": 6.42,
+          "rerank_ms": 7242.94
+        }
+      },
+      {
+        "id": "q12",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2976.72,
+        "timings": {
+          "embed_ms": 102.33,
+          "retrieve_ms": 1.41,
+          "rerank_ms": 2872.64
+        }
+      },
+      {
+        "id": "q13",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2676.52,
+        "timings": {
+          "embed_ms": 103.15,
+          "retrieve_ms": 1.17,
+          "rerank_ms": 2572.02
+        }
+      },
+      {
+        "id": "q14",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 12567.38,
+        "timings": {
+          "embed_ms": 315.89,
+          "retrieve_ms": 4.74,
+          "rerank_ms": 12245.91
+        }
+      },
+      {
+        "id": "q15",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 9766.37,
+        "timings": {
+          "embed_ms": 419.73,
+          "retrieve_ms": 8.93,
+          "rerank_ms": 9336.56
+        }
+      },
+      {
+        "id": "q16",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 5027.58,
+        "timings": {
+          "embed_ms": 449.36,
+          "retrieve_ms": 8.68,
+          "rerank_ms": 4569.33
+        }
+      },
+      {
+        "id": "q17",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "eval_reranking_spec.md:p1",
+          "auroradb_storage_whitepaper.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 6020.63,
+        "timings": {
+          "embed_ms": 104.88,
+          "retrieve_ms": 1.4,
+          "rerank_ms": 5913.03
+        }
+      },
+      {
+        "id": "q18",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p1",
+          "incident_postmortem_compendium.md:p3",
+          "aurora_operations_handbook.md:p7",
+          "aurora_operations_handbook.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 8943.05,
+        "timings": {
+          "embed_ms": 436.53,
+          "retrieve_ms": 10.26,
+          "rerank_ms": 8495.86
+        }
+      },
+      {
+        "id": "q19",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2796.68,
+        "timings": {
+          "embed_ms": 132.14,
+          "retrieve_ms": 2.06,
+          "rerank_ms": 2662.22
+        }
+      },
+      {
+        "id": "q20",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2343.14,
+        "timings": {
+          "embed_ms": 95.53,
+          "retrieve_ms": 2.06,
+          "rerank_ms": 2245.33
+        }
+      },
+      {
+        "id": "q21",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "meridian_finops_standard.md:p2",
+          "meridian_finops_standard.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 10067.9,
+        "timings": {
+          "embed_ms": 102.21,
+          "retrieve_ms": 1.24,
+          "rerank_ms": 9963.26
+        }
+      },
+      {
+        "id": "q22",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 9823.29,
+        "timings": {
+          "embed_ms": 475.98,
+          "retrieve_ms": 10.02,
+          "rerank_ms": 9335.91
+        }
+      },
+      {
+        "id": "q23",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 7548.32,
+        "timings": {
+          "embed_ms": 483.43,
+          "retrieve_ms": 7.55,
+          "rerank_ms": 7057.18
+        }
+      },
+      {
+        "id": "q24",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "sentinel_gateway_runbook.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 2376.32,
+        "timings": {
+          "embed_ms": 77.13,
+          "retrieve_ms": 1.22,
+          "rerank_ms": 2297.75
+        }
+      },
+      {
+        "id": "q25",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2908.85,
+        "timings": {
+          "embed_ms": 88.36,
+          "retrieve_ms": 1.77,
+          "rerank_ms": 2818.65
+        }
+      },
+      {
+        "id": "q26",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2074.26,
+        "timings": {
+          "embed_ms": 69.05,
+          "retrieve_ms": 0.93,
+          "rerank_ms": 2004.19
+        }
+      },
+      {
+        "id": "q27",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "auroradb_storage_whitepaper.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 2966.73,
+        "timings": {
+          "embed_ms": 117.97,
+          "retrieve_ms": 2.0,
+          "rerank_ms": 2846.54
+        }
+      },
+      {
+        "id": "q28",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2420.55,
+        "timings": {
+          "embed_ms": 92.24,
+          "retrieve_ms": 1.12,
+          "rerank_ms": 2327.08
+        }
+      },
+      {
+        "id": "q29",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3159.13,
+        "timings": {
+          "embed_ms": 107.26,
+          "retrieve_ms": 1.38,
+          "rerank_ms": 3050.4
+        }
+      },
+      {
+        "id": "q30",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3385.07,
+        "timings": {
+          "embed_ms": 122.99,
+          "retrieve_ms": 1.48,
+          "rerank_ms": 3260.49
+        }
+      },
+      {
+        "id": "q31",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p1",
+          "auroradb_storage_whitepaper.md:p1",
+          "veritas_migration_guide_v3.md:p4"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3281.43,
+        "timings": {
+          "embed_ms": 121.1,
+          "retrieve_ms": 1.72,
+          "rerank_ms": 3158.31
+        }
+      },
+      {
+        "id": "q32",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p2",
+          "platform_architecture_faq.md:p4",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 2827.48,
+        "timings": {
+          "embed_ms": 89.39,
+          "retrieve_ms": 1.3,
+          "rerank_ms": 2736.34
+        }
+      },
+      {
+        "id": "q33",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p1",
+          "aurora_operations_handbook.md:p5"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3061.45,
+        "timings": {
+          "embed_ms": 114.62,
+          "retrieve_ms": 2.53,
+          "rerank_ms": 2943.77
+        }
+      },
+      {
+        "id": "q34",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2874.23,
+        "timings": {
+          "embed_ms": 114.78,
+          "retrieve_ms": 1.14,
+          "rerank_ms": 2758.12
+        }
+      },
+      {
+        "id": "q35",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2810.78,
+        "timings": {
+          "embed_ms": 105.13,
+          "retrieve_ms": 1.5,
+          "rerank_ms": 2703.87
+        }
+      },
+      {
+        "id": "q36",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 1841.65,
+        "timings": {
+          "embed_ms": 109.68,
+          "retrieve_ms": 2.02,
+          "rerank_ms": 1729.74
+        }
+      },
+      {
+        "id": "q37",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p3",
+          "chronos_scheduler_architecture.md:p4",
+          "incident_postmortem_compendium.md:p2",
+          "chronos_scheduler_architecture.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 1801.93,
+        "timings": {
+          "embed_ms": 86.11,
+          "retrieve_ms": 1.25,
+          "rerank_ms": 1714.16
+        }
+      },
+      {
+        "id": "q38",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p4",
+          "obsidian_iam_security_policy.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 1987.75,
+        "timings": {
+          "embed_ms": 81.08,
+          "retrieve_ms": 1.22,
+          "rerank_ms": 1905.14
+        }
+      },
+      {
+        "id": "q39",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "obsidian_iam_security_policy.md:p3"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3168.26,
+        "timings": {
+          "embed_ms": 104.53,
+          "retrieve_ms": 1.42,
+          "rerank_ms": 3062.08
+        }
+      },
+      {
+        "id": "q40",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3151.33,
+        "timings": {
+          "embed_ms": 122.82,
+          "retrieve_ms": 1.53,
+          "rerank_ms": 3026.7
+        }
+      },
+      {
+        "id": "q41",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p1",
+          "helios_gpu_inference_spec.md:p2",
+          "platform_architecture_faq.md:p6",
+          "incident_postmortem_compendium.md:p5"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3301.69,
+        "timings": {
+          "embed_ms": 185.92,
+          "retrieve_ms": 2.02,
+          "rerank_ms": 3113.41
+        }
+      },
+      {
+        "id": "q42",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p4"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3261.12,
+        "timings": {
+          "embed_ms": 130.33,
+          "retrieve_ms": 2.09,
+          "rerank_ms": 3128.51
+        }
+      },
+      {
+        "id": "q43",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p1",
+          "incident_postmortem_compendium.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 2066.13,
+        "timings": {
+          "embed_ms": 217.7,
+          "retrieve_ms": 1.79,
+          "rerank_ms": 1846.41
+        }
+      },
+      {
+        "id": "q44",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p2",
+          "chronos_scheduler_architecture.md:p5"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 3032.36,
+        "timings": {
+          "embed_ms": 99.85,
+          "retrieve_ms": 2.27,
+          "rerank_ms": 2929.72
+        }
+      },
+      {
+        "id": "q45",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2165.53,
+        "timings": {
+          "embed_ms": 94.02,
+          "retrieve_ms": 1.79,
+          "rerank_ms": 2069.61
+        }
+      },
+      {
+        "id": "q46",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2895.39,
+        "timings": {
+          "embed_ms": 84.49,
+          "retrieve_ms": 1.53,
+          "rerank_ms": 2809.29
+        }
+      },
+      {
+        "id": "q47",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2054.43,
+        "timings": {
+          "embed_ms": 81.7,
+          "retrieve_ms": 1.44,
+          "rerank_ms": 1971.16
+        }
+      },
+      {
+        "id": "q48",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2738.7,
+        "timings": {
+          "embed_ms": 227.86,
+          "retrieve_ms": 1.82,
+          "rerank_ms": 2508.91
+        }
+      },
+      {
+        "id": "q49",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p6",
+          "chronos_scheduler_architecture.md:p5",
+          "chronos_scheduler_architecture.md:p2"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 2058.08,
+        "timings": {
+          "embed_ms": 117.28,
+          "retrieve_ms": 1.92,
+          "rerank_ms": 1938.58
+        }
+      },
+      {
+        "id": "q50",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p6",
+          "incident_postmortem_compendium.md:p3"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 2014.5,
+        "timings": {
+          "embed_ms": 117.79,
+          "retrieve_ms": 1.71,
+          "rerank_ms": 1894.79
+        }
+      },
+      {
+        "id": "q51",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "obsidian_iam_security_policy.md:p2",
+          "obsidian_iam_security_policy.md:p5"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 2570.39,
+        "timings": {
+          "embed_ms": 91.04,
+          "retrieve_ms": 1.27,
+          "rerank_ms": 2477.83
+        }
+      },
+      {
+        "id": "q52",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p6"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2844.79,
+        "timings": {
+          "embed_ms": 88.31,
+          "retrieve_ms": 1.33,
+          "rerank_ms": 2755.0
+        }
+      },
+      {
+        "id": "q53",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p6"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3290.59,
+        "timings": {
+          "embed_ms": 121.1,
+          "retrieve_ms": 1.53,
+          "rerank_ms": 3167.8
+        }
+      },
+      {
+        "id": "q54",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p6"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3088.01,
+        "timings": {
+          "embed_ms": 110.72,
+          "retrieve_ms": 1.38,
+          "rerank_ms": 2975.69
+        }
+      },
+      {
+        "id": "q55",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p5",
+          "chronos_scheduler_architecture.md:p4",
+          "pulse_observability_handbook.md:p4"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2537.87,
+        "timings": {
+          "embed_ms": 122.55,
+          "retrieve_ms": 3.09,
+          "rerank_ms": 2411.96
+        }
+      },
+      {
+        "id": "q56",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "pulse_observability_handbook.md:p5",
+          "aurora_operations_handbook.md:p6"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3396.31,
+        "timings": {
+          "embed_ms": 139.37,
+          "retrieve_ms": 2.03,
+          "rerank_ms": 3254.62
+        }
+      },
+      {
+        "id": "q57",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "helios_gpu_inference_spec.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 2405.96,
+        "timings": {
+          "embed_ms": 111.3,
+          "retrieve_ms": 1.87,
+          "rerank_ms": 2292.58
+        }
+      },
+      {
+        "id": "q58",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "veritas_migration_guide_v3.md:p5"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2420.97,
+        "timings": {
+          "embed_ms": 110.15,
+          "retrieve_ms": 2.15,
+          "rerank_ms": 2308.4
+        }
+      },
+      {
+        "id": "q59",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3019.68,
+        "timings": {
+          "embed_ms": 123.36,
+          "retrieve_ms": 1.65,
+          "rerank_ms": 2894.59
+        }
+      },
+      {
+        "id": "q60",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "aurora_operations_handbook.md:p5",
+          "aurora_operations_handbook.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 3018.08,
+        "timings": {
+          "embed_ms": 130.4,
+          "retrieve_ms": 1.45,
+          "rerank_ms": 2885.97
+        }
+      },
+      {
+        "id": "q61",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 1842.83,
+        "timings": {
+          "embed_ms": 115.69,
+          "retrieve_ms": 1.33,
+          "rerank_ms": 1725.7
+        }
+      },
+      {
+        "id": "q62",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "chronos_scheduler_architecture.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 1796.18,
+        "timings": {
+          "embed_ms": 104.69,
+          "retrieve_ms": 1.72,
+          "rerank_ms": 1689.58
+        }
+      },
+      {
+        "id": "q63",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 2392.83,
+        "timings": {
+          "embed_ms": 86.73,
+          "retrieve_ms": 1.21,
+          "rerank_ms": 2304.78
+        }
+      },
+      {
+        "id": "q64",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": true,
+        "retrieved": [],
+        "citation_accuracy": 1.0,
+        "latency_ms": 1737.76,
+        "timings": {
+          "embed_ms": 94.59,
+          "retrieve_ms": 1.38,
+          "rerank_ms": 1641.72
+        }
+      },
+      {
+        "id": "q65",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p2"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 1872.98,
+        "timings": {
+          "embed_ms": 94.59,
+          "retrieve_ms": 1.46,
+          "rerank_ms": 1776.72
+        }
+      },
+      {
+        "id": "q66",
+        "category": "answerable",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p4",
+          "obsidian_iam_security_policy.md:p6"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 1923.22,
+        "timings": {
+          "embed_ms": 105.04,
+          "retrieve_ms": 1.59,
+          "rerank_ms": 1816.3
+        }
+      },
+      {
+        "id": "q67",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p4",
+          "veritas_migration_guide_v3.md:p2",
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 0.5,
+        "latency_ms": 2544.31,
+        "timings": {
+          "embed_ms": 120.58,
+          "retrieve_ms": 2.02,
+          "rerank_ms": 2421.33
+        }
+      },
+      {
+        "id": "q68",
+        "category": "multi_hop",
+        "should_abstain": false,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p1"
+        ],
+        "citation_accuracy": 1.0,
+        "latency_ms": 3536.79,
+        "timings": {
+          "embed_ms": 127.55,
+          "retrieve_ms": 1.7,
+          "rerank_ms": 3407.35
+        }
+      },
+      {
+        "id": "q69",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p1"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 2852.77,
+        "timings": {
+          "embed_ms": 103.07,
+          "retrieve_ms": 1.13,
+          "rerank_ms": 2748.35
+        }
+      },
+      {
+        "id": "q70",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "platform_architecture_faq.md:p2"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 3091.99,
+        "timings": {
+          "embed_ms": 120.67,
+          "retrieve_ms": 1.58,
+          "rerank_ms": 2969.44
+        }
+      },
+      {
+        "id": "q71",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p3"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 2981.38,
+        "timings": {
+          "embed_ms": 135.91,
+          "retrieve_ms": 2.18,
+          "rerank_ms": 2843.05
+        }
+      },
+      {
+        "id": "q72",
+        "category": "unanswerable",
+        "should_abstain": true,
+        "abstained": false,
+        "retrieved": [
+          "incident_postmortem_compendium.md:p5"
+        ],
+        "citation_accuracy": 0.0,
+        "latency_ms": 2350.99,
+        "timings": {
+          "embed_ms": 120.8,
+          "retrieve_ms": 1.26,
+          "rerank_ms": 2228.77
+        }
+      }
+    ]
+  }
+}

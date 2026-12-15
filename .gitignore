@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Environment & Secrets
+.env
+.env.local
+
+# Data & Runtime Artifacts
+data/
+uploads/
+*.db
+*.sqlite3
+evals/results/*.json
+!evals/results/.gitkeep
+!evals/results/latest_benchmark.json
+!evals/results/latest_benchmark.md
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

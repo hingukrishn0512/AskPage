@@ -1,0 +1,628 @@
+[
+  {
+    "id": "q01",
+    "category": "answerable",
+    "question": "What default HNSW m and ef_construction parameters does AuroraDB v4.2 configure on tenant shards?",
+    "expected_sources": [{"doc": "auroradb_storage_whitepaper.md", "page": 1}],
+    "expected_keywords": ["24", "128"],
+    "should_abstain": false
+  },
+  {
+    "id": "q02",
+    "category": "answerable",
+    "question": "How much shared buffer memory does AuroraDB require for 10 million 384-dimensional float32 vectors?",
+    "expected_sources": [{"doc": "auroradb_storage_whitepaper.md", "page": 1}],
+    "expected_keywords": ["21.5", "1.4x"],
+    "should_abstain": false
+  },
+  {
+    "id": "q03",
+    "category": "answerable",
+    "question": "What telemetry metric does AuroraDB emit when shared memory crosses 85%?",
+    "expected_sources": [{"doc": "auroradb_storage_whitepaper.md", "page": 1}],
+    "expected_keywords": ["auroradb_hnsw_spill_events_total", "ivf-flat"],
+    "should_abstain": false
+  },
+  {
+    "id": "q04",
+    "category": "answerable",
+    "question": "What trigger keeps the tsvector GIN index synchronized in AuroraDB, and what error codes benefit from it?",
+    "expected_sources": [{"doc": "auroradb_storage_whitepaper.md", "page": 2}],
+    "expected_keywords": ["trg_chunks_tsv_update", "ERR_PGV_9042"],
+    "should_abstain": false
+  },
+  {
+    "id": "q05",
+    "category": "answerable",
+    "question": "On 50,000 enterprise support tickets, how much did RRF raise Recall@5 compared to pure dense search?",
+    "expected_sources": [{"doc": "auroradb_storage_whitepaper.md", "page": 2}],
+    "expected_keywords": ["0.71", "0.94"],
+    "should_abstain": false
+  },
+  {
+    "id": "q06",
+    "category": "answerable",
+    "question": "What are AuroraDB's RPO and RTO guarantees during a single-zone failure?",
+    "expected_sources": [{"doc": "auroradb_storage_whitepaper.md", "page": 3}],
+    "expected_keywords": ["5 seconds", "30 seconds"],
+    "should_abstain": false
+  },
+  {
+    "id": "q07",
+    "category": "answerable",
+    "question": "What rate limits apply to Free-tier vs Enterprise workspaces in Sentinel Inference Gateway?",
+    "expected_sources": [{"doc": "sentinel_gateway_runbook.md", "page": 1}],
+    "expected_keywords": ["60", "1,500"],
+    "should_abstain": false
+  },
+  {
+    "id": "q08",
+    "category": "answerable",
+    "question": "Which HTTP status code and diagnostic header does Sentinel return when a token bucket is depleted?",
+    "expected_sources": [{"doc": "sentinel_gateway_runbook.md", "page": 1}],
+    "expected_keywords": ["429", "X-Sentinel-Quota-State"],
+    "should_abstain": false
+  },
+  {
+    "id": "q09",
+    "category": "answerable",
+    "question": "What error threshold trips the Sentinel circuit breaker into OPEN state and for how long?",
+    "expected_sources": [{"doc": "sentinel_gateway_runbook.md", "page": 2}],
+    "expected_keywords": ["12%", "45 seconds"],
+    "should_abstain": false
+  },
+  {
+    "id": "q10",
+    "category": "answerable",
+    "question": "Which HTTP status codes trigger Sentinel's jittered exponential backoff retries?",
+    "expected_sources": [{"doc": "sentinel_gateway_runbook.md", "page": 2}],
+    "expected_keywords": ["429", "502", "503", "504"],
+    "should_abstain": false
+  },
+  {
+    "id": "q11",
+    "category": "answerable",
+    "question": "What PagerDuty policy and CLI rollback command are specified for SEV-1 incidents in Sentinel?",
+    "expected_sources": [{"doc": "sentinel_gateway_runbook.md", "page": 3}],
+    "expected_keywords": ["PD-INF-CORE", "sentinelctl rollback"],
+    "should_abstain": false
+  },
+  {
+    "id": "q12",
+    "category": "answerable",
+    "question": "How are raw cross-encoder logits mapped to [0, 1] and what threshold triggers abstention?",
+    "expected_sources": [{"doc": "eval_reranking_spec.md", "page": 1}],
+    "expected_keywords": ["sigmoid", "0.25"],
+    "should_abstain": false
+  },
+  {
+    "id": "q13",
+    "category": "answerable",
+    "question": "What target token count and overlap does the structure-aware chunker use?",
+    "expected_sources": [{"doc": "eval_reranking_spec.md", "page": 2}],
+    "expected_keywords": ["450", "60"],
+    "should_abstain": false
+  },
+  {
+    "id": "q14",
+    "category": "answerable",
+    "question": "Which five timing buckets are emitted in Meridian telemetry traces?",
+    "expected_sources": [{"doc": "meridian_finops_standard.md", "page": 1}],
+    "expected_keywords": ["embed_ms", "retrieve_ms", "rerank_ms", "llm_ttft_ms", "total_ms"],
+    "should_abstain": false
+  },
+  {
+    "id": "q15",
+    "category": "answerable",
+    "question": "What per-1M-token pricing rates does Meridian use for llama-3.3-70b-versatile and gemini-2.5-flash?",
+    "expected_sources": [{"doc": "meridian_finops_standard.md", "page": 1}],
+    "expected_keywords": ["$0.59", "$0.79", "$0.15", "$0.60"],
+    "should_abstain": false
+  },
+  {
+    "id": "q16",
+    "category": "answerable",
+    "question": "Which PII scrubber runs before Meridian logs are persisted, and what is the GDPR deletion SLA?",
+    "expected_sources": [{"doc": "meridian_finops_standard.md", "page": 2}],
+    "expected_keywords": ["vault-redact-v2", "24 hours"],
+    "should_abstain": false
+  },
+  {
+    "id": "q17",
+    "category": "multi_hop",
+    "question": "Which model performs cross-encoder reranking over top-15 RRF candidates, and what smoothing constant k is used in RRF?",
+    "expected_sources": [
+      {"doc": "eval_reranking_spec.md", "page": 1},
+      {"doc": "auroradb_storage_whitepaper.md", "page": 2}
+    ],
+    "expected_keywords": ["ms-marco-MiniLM-L-6-v2", "60"],
+    "should_abstain": false
+  },
+  {
+    "id": "q18",
+    "category": "multi_hop",
+    "question": "What transaction setting overrides HNSW search recall in AuroraDB, and what happens to cold partitions when shared memory exceeds 85%?",
+    "expected_sources": [{"doc": "auroradb_storage_whitepaper.md", "page": 1}],
+    "expected_keywords": ["ef_search", "IVF-Flat"],
+    "should_abstain": false
+  },
+  {
+    "id": "q19",
+    "category": "multi_hop",
+    "question": "If Sentinel triggers a SEV-1 alert because p95 TTFT exceeds 2,500 ms, which Prometheus counter tracks daily LLM spend and which rollback drain timeout applies?",
+    "expected_sources": [
+      {"doc": "sentinel_gateway_runbook.md", "page": 3},
+      {"doc": "meridian_finops_standard.md", "page": 1}
+    ],
+    "expected_keywords": ["meridian_llm_spend_usd_total", "20s"],
+    "should_abstain": false
+  },
+  {
+    "id": "q20",
+    "category": "multi_hop",
+    "question": "What exact SKUs or error codes illustrate BM25 lexical advantages in AuroraDB, and how does the chunker avoid splitting tables?",
+    "expected_sources": [
+      {"doc": "auroradb_storage_whitepaper.md", "page": 2},
+      {"doc": "eval_reranking_spec.md", "page": 2}
+    ],
+    "expected_keywords": ["SKU-AX91-T2", "450"],
+    "should_abstain": false
+  },
+  {
+    "id": "q21",
+    "category": "multi_hop",
+    "question": "How long are Meridian observability trace snippets kept in encrypted cold storage, and how does Langfuse behave when keys are missing?",
+    "expected_sources": [
+      {"doc": "meridian_finops_standard.md", "page": 1},
+      {"doc": "meridian_finops_standard.md", "page": 2}
+    ],
+    "expected_keywords": ["30 days", "no-op"],
+    "should_abstain": false
+  },
+  {
+    "id": "q22",
+    "category": "multi_hop",
+    "question": "Which three LLM providers does Sentinel route across, and what exact abstention string is returned when no chunk passes the 0.25 rerank threshold?",
+    "expected_sources": [
+      {"doc": "sentinel_gateway_runbook.md", "page": 2},
+      {"doc": "eval_reranking_spec.md", "page": 1}
+    ],
+    "expected_keywords": ["Groq", "Gemini", "Insufficient evidence in indexed documents"],
+    "should_abstain": false
+  },
+  {
+    "id": "q23",
+    "category": "unanswerable",
+    "question": "What Kubernetes Helm chart version does AuroraDB v4.2 recommend for bare-metal GPU clusters?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q24",
+    "category": "unanswerable",
+    "question": "What is the annual enterprise license price in USD for Sentinel Inference Gateway?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q25",
+    "category": "unanswerable",
+    "question": "Who is the Chief Information Security Officer who signed the Meridian Cloud FinOps policy?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q26",
+    "category": "unanswerable",
+    "question": "What Kafka topic partition count does Sentinel use for async billing webhooks?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q27",
+    "category": "unanswerable",
+    "question": "What quantization bit-width (INT4 vs FP8) does AuroraDB apply to compress embeddings on disk?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q28",
+    "category": "unanswerable",
+    "question": "Which AWS region hosts the Meridian primary Snowflake warehouse?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q29",
+    "category": "unanswerable",
+    "question": "What maximum PDF upload timeout is configured in Apache Tika for Sentinel?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q30",
+    "category": "unanswerable",
+    "question": "How many employees work on the Meridian observability SRE team in Zurich?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q31",
+    "category": "answerable",
+    "question": "In legacy AuroraDB v3.8 clusters, what default m and ef_construction parameters were used before v4.2?",
+    "expected_sources": [{"doc": "veritas_migration_guide_v3.md", "page": 1}],
+    "expected_keywords": ["16", "64"],
+    "should_abstain": false
+  },
+  {
+    "id": "q32",
+    "category": "answerable",
+    "question": "Which HTTP status code did legacy Sentinel v1 SDK retries mistakenly double-retry?",
+    "expected_sources": [{"doc": "veritas_migration_guide_v3.md", "page": 2}],
+    "expected_keywords": ["409 Conflict"],
+    "should_abstain": false
+  },
+  {
+    "id": "q33",
+    "category": "answerable",
+    "question": "What PgBouncer pooling mode and max backend slot cap are configured per AuroraDB primary pod?",
+    "expected_sources": [{"doc": "aurora_operations_handbook.md", "page": 1}],
+    "expected_keywords": ["transaction", "48"],
+    "should_abstain": false
+  },
+  {
+    "id": "q34",
+    "category": "answerable",
+    "question": "What does error code ERR_PGV_9064 indicate in AuroraDB storage incident triage?",
+    "expected_sources": [{"doc": "aurora_operations_handbook.md", "page": 3}],
+    "expected_keywords": ["Deadlock", "detach"],
+    "should_abstain": false
+  },
+  {
+    "id": "q35",
+    "category": "answerable",
+    "question": "What WAL compression algorithm and autovacuum scale factor are set on AuroraDB chunks tables?",
+    "expected_sources": [{"doc": "aurora_operations_handbook.md", "page": 2}],
+    "expected_keywords": ["zstd", "0.02"],
+    "should_abstain": false
+  },
+  {
+    "id": "q36",
+    "category": "answerable",
+    "question": "What CLI flag and value control graceful worker drain on SIGTERM in Chronos?",
+    "expected_sources": [{"doc": "chronos_scheduler_architecture.md", "page": 2}],
+    "expected_keywords": ["--drain-timeout-ms=4500"],
+    "should_abstain": false
+  },
+  {
+    "id": "q37",
+    "category": "answerable",
+    "question": "How long do failed Chronos tasks stay inspectable in the dlq_jobs Dead-Letter Queue?",
+    "expected_sources": [{"doc": "chronos_scheduler_architecture.md", "page": 3}],
+    "expected_keywords": ["72 hours", "dlq_jobs"],
+    "should_abstain": false
+  },
+  {
+    "id": "q38",
+    "category": "answerable",
+    "question": "What JWT signing key rotation cadence and JWKS overlap window does Obsidian IAM mandate?",
+    "expected_sources": [{"doc": "obsidian_iam_security_policy.md", "page": 1}],
+    "expected_keywords": ["90 days", "48"],
+    "should_abstain": false
+  },
+  {
+    "id": "q39",
+    "category": "answerable",
+    "question": "Which mTLS 1.3 cipher suites and WORM retention duration are required by Obsidian IAM?",
+    "expected_sources": [{"doc": "obsidian_iam_security_policy.md", "page": 3}],
+    "expected_keywords": ["TLS_CHACHA20_POLY1305_SHA256", "365 days"],
+    "should_abstain": false
+  },
+  {
+    "id": "q40",
+    "category": "answerable",
+    "question": "What fast-burn multiplier and latency threshold trigger SEV-1 error budget pages in Pulse?",
+    "expected_sources": [
+      {"doc": "pulse_observability_handbook.md", "page": 2},
+      {"doc": "pulse_observability_handbook.md", "page": 1}
+    ],
+    "expected_keywords": ["14.4x", "2500ms"],
+    "should_abstain": false
+  },
+  {
+    "id": "q41",
+    "category": "answerable",
+    "question": "What speculative lookahead gamma and KV-cache swap watermark does Helios GPU inference enforce?",
+    "expected_sources": [
+      {"doc": "helios_gpu_inference_spec.md", "page": 2},
+      {"doc": "helios_gpu_inference_spec.md", "page": 1}
+    ],
+    "expected_keywords": ["4", "95%"],
+    "should_abstain": false
+  },
+  {
+    "id": "q42",
+    "category": "multi_hop",
+    "question": "What weekly backup drill RTO target must AuroraDB meet on Wednesdays, and which Loki hot retention and TSDB series cap track the observability logs?",
+    "expected_sources": [
+      {"doc": "aurora_operations_handbook.md", "page": 4},
+      {"doc": "pulse_observability_handbook.md", "page": 3}
+    ],
+    "expected_keywords": ["30s", "90-day", "250000"],
+    "should_abstain": false
+  },
+  {
+    "id": "q43",
+    "category": "multi_hop",
+    "question": "Compare the Raft heartbeat/lease TTL in Chronos with the dual-write rollback lag threshold used during Veritas v3.8 migration.",
+    "expected_sources": [
+      {"doc": "chronos_scheduler_architecture.md", "page": 1},
+      {"doc": "veritas_migration_guide_v3.md", "page": 4}
+    ],
+    "expected_keywords": ["15 seconds", "150ms"],
+    "should_abstain": false
+  },
+  {
+    "id": "q44",
+    "category": "multi_hop",
+    "question": "Which HTTP status does Chronos return under queue depth >5,000 backpressure, and what precision/perplexity drift does Helios FP8 calibration maintain?",
+    "expected_sources": [
+      {"doc": "chronos_scheduler_architecture.md", "page": 2},
+      {"doc": "helios_gpu_inference_spec.md", "page": 3}
+    ],
+    "expected_keywords": ["503", "0.15%"],
+    "should_abstain": false
+  },
+  {
+    "id": "q45",
+    "category": "unanswerable",
+    "question": "What exact monthly SLA financial credit percentage does Chronos refund customers if Raft leader failover exceeds 30 seconds?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q46",
+    "category": "unanswerable",
+    "question": "Which Linux kernel version and NVIDIA CUDA driver patch are mandated for Helios GPU serving pods?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q47",
+    "category": "unanswerable",
+    "question": "What specific S3 Glacier vault name stores Obsidian WORM audit logs after the 365-day hot compliance period ends?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q48",
+    "category": "unanswerable",
+    "question": "How many Prometheus Alertmanager webhook receivers are configured inside the #rag-ops-triage Slack channel?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q49",
+    "category": "answerable",
+    "question": "Under production traffic splitting across priority worker queues, what slot percentage guarantees interactive user uploads are not starved by bulk backfills?",
+    "expected_sources": [{"doc": "chronos_scheduler_architecture.md", "page": 6}],
+    "expected_keywords": ["70%", "realtime"],
+    "should_abstain": false
+  },
+  {
+    "id": "q50",
+    "category": "answerable",
+    "question": "Why did Incident INC-418 cause disk reads to spike 3.2x during large PDF chunk ingestion?",
+    "expected_sources": [{"doc": "aurora_operations_handbook.md", "page": 6}],
+    "expected_keywords": ["autovacuum_vacuum_cost_limit", "200"],
+    "should_abstain": false
+  },
+  {
+    "id": "q51",
+    "category": "answerable",
+    "question": "What security audit log code fires when someone tries to delete a shared evaluation fixture?",
+    "expected_sources": [{"doc": "obsidian_iam_security_policy.md", "page": 5}],
+    "expected_keywords": ["AUTH_403_TENANT_SCOPE"],
+    "should_abstain": false
+  },
+  {
+    "id": "q52",
+    "category": "answerable",
+    "question": "What HTTP error rejects prompts that exceed the 32,768-token context limit on GPU inference nodes?",
+    "expected_sources": [{"doc": "helios_gpu_inference_spec.md", "page": 6}],
+    "expected_keywords": ["413 Payload Too Large"],
+    "should_abstain": false
+  },
+  {
+    "id": "q53",
+    "category": "answerable",
+    "question": "How many minutes did a 1.2 million-row schema upgrade finish in when deduplication prevented re-embedding?",
+    "expected_sources": [{"doc": "veritas_migration_guide_v3.md", "page": 6}],
+    "expected_keywords": ["19 minutes"],
+    "should_abstain": false
+  },
+  {
+    "id": "q54",
+    "category": "answerable",
+    "question": "What maximum snippet length is kept in exported OpenTelemetry trace attributes to trim storage usage by 68%?",
+    "expected_sources": [{"doc": "pulse_observability_handbook.md", "page": 6}],
+    "expected_keywords": ["512 characters"],
+    "should_abstain": false
+  },
+  {
+    "id": "q55",
+    "category": "multi_hop",
+    "question": "Compare the sandbox PgBouncer connection limit with the non-production staging dead-letter inspection window and staging Loki log retention days.",
+    "expected_sources": [
+      {"doc": "aurora_operations_handbook.md", "page": 5},
+      {"doc": "chronos_scheduler_architecture.md", "page": 4},
+      {"doc": "pulse_observability_handbook.md", "page": 4}
+    ],
+    "expected_keywords": ["120", "12 hours", "3-day"],
+    "should_abstain": false
+  },
+  {
+    "id": "q56",
+    "category": "multi_hop",
+    "question": "In Incident INC-418 and the Q2 Prometheus label explosion postmortem, what default cost limit and active series explosion figures were recorded?",
+    "expected_sources": [
+      {"doc": "aurora_operations_handbook.md", "page": 6},
+      {"doc": "pulse_observability_handbook.md", "page": 5}
+    ],
+    "expected_keywords": ["200", "920,000"],
+    "should_abstain": false
+  },
+  {
+    "id": "q57",
+    "category": "multi_hop",
+    "question": "How do staging developer tokens differ from production session TTLs, and what single-GPU canary throughput applies when speculative decoding is turned off?",
+    "expected_sources": [
+      {"doc": "obsidian_iam_security_policy.md", "page": 4},
+      {"doc": "obsidian_iam_security_policy.md", "page": 1},
+      {"doc": "helios_gpu_inference_spec.md", "page": 4}
+    ],
+    "expected_keywords": ["24 hours", "120 minutes", "9 requests/sec"],
+    "should_abstain": false
+  },
+  {
+    "id": "q58",
+    "category": "multi_hop",
+    "question": "What exit code rejects removed migration CLI flags like --force-ivf-lists=100, and what happens if Chronos aging promotes untouched backfill tasks after 4 hours?",
+    "expected_sources": [
+      {"doc": "veritas_migration_guide_v3.md", "page": 5},
+      {"doc": "chronos_scheduler_architecture.md", "page": 6}
+    ],
+    "expected_keywords": ["2", "one priority tier"],
+    "should_abstain": false
+  },
+  {
+    "id": "q59",
+    "category": "unanswerable",
+    "question": "Which AWS KMS key ARN encrypts the S3 bucket used for AuroraDB WAL archiving in ap-south-1?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q60",
+    "category": "unanswerable",
+    "question": "What exact zstd compression level is configured for staging WAL segments in eu-west-sandbox when lz4 is disabled?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q61",
+    "category": "unanswerable",
+    "question": "How many GPU replicas run in the Helios EU-Central canary cluster for INT4 weight verification?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q62",
+    "category": "unanswerable",
+    "question": "What exact PostgreSQL major version (15 vs 16 vs 17) hosts Chronos SKIP LOCKED queues in production?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q63",
+    "category": "unanswerable",
+    "question": "What Argon2id parallelism parameter (threads count) does Obsidian IAM specify for browser sessions?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q64",
+    "category": "unanswerable",
+    "question": "What daily Slack report schedule does #rag-ops-triage use to summarize Incident INC-418 follow-ups?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q65",
+    "category": "answerable",
+    "question": "What rejected 2024 planning RFC figure originally proposed larger PgBouncer backend slots and KV-cache block sizes?",
+    "expected_sources": [{"doc": "platform_architecture_faq.md", "page": 2}],
+    "expected_keywords": ["64", "32-token"],
+    "should_abstain": false
+  },
+  {
+    "id": "q66",
+    "category": "answerable",
+    "question": "How long did edge verification gateways reject tokens during Incident INC-405 before JWKS automation was enforced?",
+    "expected_sources": [{"doc": "incident_postmortem_compendium.md", "page": 4}],
+    "expected_keywords": ["18 seconds"],
+    "should_abstain": false
+  },
+  {
+    "id": "q67",
+    "category": "multi_hop",
+    "question": "Which HTTP status codes must SDK clients never retry according to cross-platform retry rules, and which transient gateway errors qualify for Sentinel exponential backoff?",
+    "expected_sources": [
+      {"doc": "platform_architecture_faq.md", "page": 4},
+      {"doc": "sentinel_gateway_runbook.md", "page": 2}
+    ],
+    "expected_keywords": ["400", "403", "502"],
+    "should_abstain": false
+  },
+  {
+    "id": "q68",
+    "category": "multi_hop",
+    "question": "Compare the cross-service end-to-end SLA budget allocated for hybrid storage lookups vs the multi-region failover goal proposed in R&D roadmaps.",
+    "expected_sources": [
+      {"doc": "platform_architecture_faq.md", "page": 1},
+      {"doc": "platform_architecture_faq.md", "page": 3}
+    ],
+    "expected_keywords": ["140ms", "45 seconds"],
+    "should_abstain": false
+  },
+  {
+    "id": "q69",
+    "category": "unanswerable",
+    "question": "Which named integration partner triggered Incident INC-302 in January?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q70",
+    "category": "unanswerable",
+    "question": "What exact date did the 2024 planning RFC rejection vote happen for AuroraDB shard pools?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q71",
+    "category": "unanswerable",
+    "question": "What exact statement timeout value in milliseconds did Incident INC-388 configure on PgBouncer analytics sessions?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q72",
+    "category": "unanswerable",
+    "question": "What acceptance-rate percentage drop was measured during Incident INC-431 Helios speculative decoding mismatch?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  }
+]
