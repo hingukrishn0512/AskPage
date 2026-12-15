@@ -176,7 +176,7 @@
       </div>
 
       <div class="modes-grid">
-        <button type="button" class="mode-card" data-rmode="naive">
+        <button type="button" class="mode-card active" data-rmode="naive">
           <span class="mode-tag">01 &bull; Search Mode</span>
           <h3>Quick Topic Search</h3>
           <p>Reads the overall meaning of your question and finds pages talking about the same topic, even with different words.</p>
@@ -188,7 +188,7 @@
           <p>Matches both exact terms (like invoice IDs or policy numbers) and general meaning together in one search.</p>
         </button>
 
-        <button type="button" class="mode-card active" data-rmode="hybrid_rerank">
+        <button type="button" class="mode-card" data-rmode="hybrid_rerank">
           <span class="mode-tag">03 &bull; Recommended Mode</span>
           <h3>Fact-Checked Search</h3>
           <p>Reviews every matching page for truthfulness and refuses to make up an answer when facts are missing.</p>
@@ -210,15 +210,15 @@
       <div class="mode-example-box" id="modeExampleBox">
         <div class="example-row">
           <span class="ex-label">EXAMPLE INPUT</span>
-          <strong id="modeExQuery">&ldquo;What is our Form W-9 rule, and can I claim a surfboard on my travel bill?&rdquo;</strong>
+          <strong id="modeExQuery">&ldquo;What is our lunch budget limit, and can I expense a surfboard?&rdquo;</strong>
         </div>
         <div class="example-row">
           <span class="ex-label">HOW IT BEHAVES</span>
-          <span id="modeExMechanism">Finds the exact Form W-9 section, double-checks whether surfboards appear anywhere in your files, and blocks unsupported guesses.</span>
+          <span id="modeExMechanism">Looks through your uploaded files for pages with a similar topic to travel and budgets, even if exact words differ.</span>
         </div>
         <div class="example-row">
           <span class="ex-label">OUTPUT</span>
-          <span id="modeExOutput" class="ex-output">Answers the Form W-9 question using <span class="mono-tag">[travel_policy.pdf, p.2]</span> and clearly says your documents do not mention surfboards.</span>
+          <span id="modeExOutput" class="ex-output">Finds the lunch budget from <span class="mono-tag">[travel_policy.pdf, p.1]</span>, though it may still try to guess an answer about surfboards.</span>
         </div>
       </div>
     </section>
