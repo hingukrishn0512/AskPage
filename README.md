@@ -13,9 +13,9 @@
 - **Strict Grounding & Cost-Saving Abstention:** Short-circuits before calling the LLM if no retrieved chunks clear the confidence gate, preventing hallucinations and wasted tokens.
 - **Multi-Turn Follow-Up Conversations:** Sends compact conversation context alongside pronoun-aware retrieval resolution (`app/generation/rag_pipeline.py`) with a scrollable Q&A thread and **Copy** / **New Chat** actions.
 - **Non-Blocking Background PDF Ingestion:** Drag-and-drop multi-file uploads (`POST /api/v1/ingest/async`) with live batch progress polling, SHA-256 deduplication per user, and scanned-PDF detection.
-- **Google Email Auth & Account Management:** Cryptographic Google Identity Services ID token verification (`app/auth/google.py`, `email_verified=True`, anti-pre-hijacking guard), customizable profile avatars (colors, emblems, or cropped local photo upload), password rotation, `.json` vault export, and permanent cascading account deletion.
-- **Security & Cost Guards:** Per-user sliding-window rate limits (`app/auth/rate_limit.py`), private document quota (`MAX_DOCS_PER_USER`), strict OWASP HTTP headers (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Cache-Control: no-store`), and fail-closed production `JWT_SECRET_KEY` validation.
-- **1-Click Sample Onboarding & Responsive Light/Dark UI:** Built-in 3-page sample travel policy (`POST /api/v1/documents/sample`), clickable starter prompts, Warm Cream (Light) + Deep Graphite (Dark) themes, and responsive CSS (`1024px`, `768px`, `480px`, short screens, and landscape).
+- **Google Email Auth & Account Management:** Cryptographic Google Identity Services ID token verification (`app/auth/google.py`, `email_verified=True`, anti-pre-hijacking guard), themed **Signing You In** transition view, generic anti-enumeration login errors with Google Sign-In guidance, customizable profile avatars (colors, emblems, or cropped local photo upload), password rotation, `.json` vault export, and permanent cascading account deletion.
+- **Security & Cost Guards:** Bounded per-user sliding-window rate limits (`app/auth/rate_limit.py`), private document quota (`MAX_DOCS_PER_USER`), concurrent upload job cap (`3` active per user), filename sanitization & `500`-page PDF cap, `ILIKE` wildcard escaping, indirect prompt-injection guardrails, strict OWASP HTTP headers (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `X-Permitted-Cross-Domain-Policies`, `Cache-Control: no-store`), disabled `/docs` in production, strict JWT `sub`/`exp` checks, and fail-closed `JWT_SECRET_KEY` validation.
+- **1-Click Sample Onboarding & Responsive Light/Dark UI:** Built-in 3-page sample travel policy (`POST /api/v1/documents/sample`), clickable starter prompts, Soft Warm Cream (Light) + Deep Graphite (Dark) themes, full-height hero across compact laptop viewports, and responsive CSS (`1024px`, `768px`, `480px`, short screens, and landscape).
 
 ---
 
@@ -81,7 +81,7 @@
 │       └── routes.py           # /ingest, /ingest/async, /documents/sample, /query, /metrics
 ├── frontend/                   # Responsive SPA (Cream Light & Graphite Dark, Google Sign-In)
 ├── evals/                      # 72-question golden dataset, 12 sample docs & ablation runner
-├── tests/                      # 42-test pytest suite (auth, Google JWT, ingestion, RRF, API)
+├── tests/                      # 49-test pytest suite (auth, Google JWT, security, ingestion, RRF, API)
 ├── Dockerfile                  # CPU PyTorch slim container (${PORT:-8000} + proxy headers)
 ├── docker-compose.yml          # Local FastAPI + pgvector setup
 ├── render.yaml                 # Render Docker Web Service Blueprint
@@ -129,8 +129,14 @@ python evals/run_eval.py
 
 ---
 
-## Production Deployment (Render Backend + Vercel Frontend)
+## Production Deployment
 
-1. **Render (Backend API):** Deploy from this repo using [render.yaml](render.yaml) / [Dockerfile](Dockerfile) (`healthCheckPath: /health`). Set `APP_ENV=production`, `DATABASE_URL`, `JWT_SECRET_KEY` (>= 32 chars), `GOOGLE_CLIENT_ID`, `LLM_PROVIDER` + API key, and `CORS_ORIGINS=https://your-app.vercel.app`.
-2. **Vercel (Frontend):** Import this repo in Vercel (`vercel.json` or `frontend/vercel.json`) and set `ASKPAGE_API_URL=https://your-render-service.onrender.com`.
-3. **Google Cloud Console:** Add `https://your-app.vercel.app` under **Authorized JavaScript origins** for your OAuth 2.0 Web Client ID.
+### Single-Service on Render (Recommended)
+FastAPI serves both the API and `frontend/` on the same origin:
+1. Deploy this repo on **Render** using [render.yaml](render.yaml) / [Dockerfile](Dockerfile) (`healthCheckPath: /health`).
+2. Set `APP_ENV=production`, `DATABASE_URL` (PostgreSQL + `pgvector`), `JWT_SECRET_KEY` (random, >= 32 chars), `GOOGLE_CLIENT_ID`, `LLM_PROVIDER` + API key (e.g. `GROQ_API_KEY`), and `CORS_ORIGINS=https://your-service.onrender.com`.
+3. In **Google Cloud Console**, add `https://your-service.onrender.com` under **Authorized JavaScript origins** (plus `http://127.0.0.1:8000` and `http://localhost:8000` for local dev).
+4. **Low-memory tuning (512 MB tier):** `Dockerfile` and `render.yaml` enable `ENABLE_MODEL_WARMUP=false`, `LOW_MEMORY_MODE=true`, `TORCH_NUM_THREADS=1`, `EMBEDDING_BATCH_SIZE=8`, and `MALLOC_ARENA_MAX=2` out of the box (using `torch.inference_mode()` and mutual embedder/reranker unloading).
+
+### Optional Split Deployment (Render Backend + Vercel Frontend)
+Import this repo in Vercel (`vercel.json` or `frontend/vercel.json`), set `ASKPAGE_API_URL=https://your-render-service.onrender.com`, and add your Vercel origin to `CORS_ORIGINS` and Google Cloud Console.
