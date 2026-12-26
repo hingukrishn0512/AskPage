@@ -2737,13 +2737,14 @@ html[data-theme="dark"] .signing-step.done .signing-step-dot {
 }
 
 @media (max-height: 600px) {
-  .hero,
-  .auth-wrapper {
-    min-height: auto;
-    padding-block: 1rem;
+  .hero {
+    min-height: calc(100dvh - 68px);
+    padding-block: 0.75rem;
   }
 
   .auth-wrapper {
+    min-height: auto;
+    padding-block: 1rem;
     align-items: flex-start;
   }
 
