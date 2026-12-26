@@ -111,12 +111,7 @@ def test_hf_api_embedder_normalizes_and_reranker_skips_torch(monkeypatch):
 
     fake_resp = MagicMock()
     fake_resp.status_code = 200
-    fake_resp.json.return_value = {
-        "data": [
-            {"index": 1, "embedding": [0.0, 3.0, 4.0]},
-            {"index": 0, "embedding": [3.0, 4.0, 0.0]},
-        ]
-    }
+    fake_resp.json.return_value = [[3.0, 4.0, 0.0], [0.0, 3.0, 4.0]]
     mock_client = MagicMock()
     mock_client.__enter__.return_value = mock_client
     mock_client.post.return_value = fake_resp

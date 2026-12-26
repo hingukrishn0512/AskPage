@@ -1461,6 +1461,9 @@ document.getElementById("queryForm").addEventListener("submit", async (e) => {
       }
       lastCompletedTurn = { query, answer: rawAnswer, citations };
       document.getElementById("newChatBtn")?.classList.remove("hidden");
+    } else {
+      answerBody.classList.remove("streaming");
+      answerBody.textContent = "No answer was returned. Please try asking again.";
     }
     loadHistory();
   } catch (err) {

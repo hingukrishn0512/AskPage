@@ -143,24 +143,55 @@ class HuggingFaceAPIEmbedder:
     def unload(self) -> None:
         """No local model weights held in RAM."""
 
+    def _extract_vectors(self, body: object, expected: int) -> list[list[float]]:
+        """Parse both OpenAI /v1/embeddings dicts and native hf-inference JSON arrays."""
+        if isinstance(body, dict) and isinstance(body.get("data"), list):
+            data = body["data"]
+            if len(data) != expected:
+                raise RuntimeError("Unexpected response length from Hugging Face embeddings API.")
+            ordered = sorted(data, key=lambda item: item.get("index", 0))
+            return [_l2_normalize([float(x) for x in item["embedding"]]) for item in ordered]
+
+        if isinstance(body, list):
+            if expected == 1 and body and isinstance(body[0], (int, float)):
+                return [_l2_normalize([float(x) for x in body])]
+            if len(body) != expected:
+                raise RuntimeError(
+                    f"Hugging Face returned {len(body)} embeddings for {expected} inputs."
+                )
+            vectors: list[list[float]] = []
+            for item in body:
+                if item and isinstance(item[0], list):
+                    # Mean-pool 2D token embeddings [seq_len, dim] -> [dim]
+                    seq_len = len(item)
+                    dim = len(item[0])
+                    pooled = [sum(float(tok[d]) for tok in item) / seq_len for d in range(dim)]
+                    vectors.append(_l2_normalize(pooled))
+                else:
+                    vectors.append(_l2_normalize([float(x) for x in item]))
+            return vectors
+
+        raise RuntimeError(f"Unexpected response format from Hugging Face API: {str(body)[:200]}")
+
     def _call_api(self, inputs: list[str]) -> list[list[float]]:
         headers = {
             "Authorization": f"Bearer {self.api_token}",
             "Content-Type": "application/json",
         }
-        payload = {"model": self.model_name, "input": inputs}
-        with httpx.Client(timeout=30.0) as client:
+        is_openai_fmt = self.endpoint_url.rstrip("/").endswith("/embeddings")
+        payload = (
+            {"model": self.model_name, "input": inputs}
+            if is_openai_fmt
+            else {"inputs": inputs, "options": {"wait_for_model": True}}
+        )
+        with httpx.Client(timeout=45.0) as client:
             resp = client.post(self.endpoint_url, headers=headers, json=payload)
             if resp.status_code >= 400:
                 raise RuntimeError(
                     f"Hugging Face embeddings API returned HTTP {resp.status_code}: {resp.text[:240]}"
                 )
             body = resp.json()
-        data = body.get("data")
-        if not isinstance(data, list) or len(data) != len(inputs):
-            raise RuntimeError("Unexpected response format from Hugging Face embeddings API.")
-        ordered = sorted(data, key=lambda item: item.get("index", 0))
-        return [_l2_normalize([float(x) for x in item["embedding"]]) for item in ordered]
+        return self._extract_vectors(body, expected=len(inputs))
 
     def embed_texts(self, texts: list[str]) -> list[list[float]]:
         """Embed passage chunks in small batches via HTTPS with zero local RAM overhead."""

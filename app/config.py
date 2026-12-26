@@ -39,7 +39,9 @@ class Settings(BaseSettings):
     low_memory_mode: bool = False
     torch_num_threads: int = 1
     hf_token: str | None = None
-    hf_embeddings_url: str = "https://router.huggingface.co/v1/embeddings"
+    hf_embeddings_url: str = (
+        "https://router.huggingface.co/hf-inference/models/BAAI/bge-small-en-v1.5/pipeline/feature-extraction"
+    )
 
     # Ingestion & Chunking
     chunk_target_tokens: int = 450

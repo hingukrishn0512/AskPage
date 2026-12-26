@@ -343,15 +343,21 @@ async def stream_rag_query(
         chunks, timings = retrieved_override
     else:
         retrieval_query = _build_retrieval_query(req.query, req.conversation_history)
-        chunks, timings = await retrieve_from_postgres(
-            db=db,
-            query=retrieval_query,
-            mode=req.mode,
-            top_k=req.top_k,
-            filters=_to_metadata_filter(req.filters, user_id, req.include_shared_corpus),
-            embedder=embedder,
-            reranker=reranker,
-        )
+        try:
+            chunks, timings = await retrieve_from_postgres(
+                db=db,
+                query=retrieval_query,
+                mode=req.mode,
+                top_k=req.top_k,
+                filters=_to_metadata_filter(req.filters, user_id, req.include_shared_corpus),
+                embedder=embedder,
+                reranker=reranker,
+            )
+        except Exception as exc:
+            logger.exception("Retrieval failed during streaming query: %s", exc)
+            yield _format_sse("error", {"detail": f"Search failed: {exc}"})
+            yield _format_sse("done", {"trace_id": trace_id})
+            return
 
     rerank_scores = [c.rerank_score for c in chunks if c.rerank_score is not None]
     max_rerank = max(rerank_scores) if rerank_scores else None
