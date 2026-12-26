@@ -28,14 +28,18 @@ class Settings(BaseSettings):
     db_max_overflow: int = 20
 
     # Embeddings & Reranking
+    embedding_provider: Literal["auto", "local", "hf_api"] = "auto"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_dim: int = 384
     embedding_batch_size: int = 16
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     embedding_device: str = "cpu"
     enable_model_warmup: bool = False
+    enable_local_reranker: bool = True
     low_memory_mode: bool = False
     torch_num_threads: int = 1
+    hf_token: str | None = None
+    hf_embeddings_url: str = "https://router.huggingface.co/v1/embeddings"
 
     # Ingestion & Chunking
     chunk_target_tokens: int = 450

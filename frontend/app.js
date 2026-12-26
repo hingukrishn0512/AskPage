@@ -527,6 +527,12 @@ async function safeParseJson(resp) {
   try {
     return JSON.parse(text);
   } catch {
+    const looksLikeHtml = /^\s*(?:<!doctype|<html)/i.test(text);
+    if (looksLikeHtml || resp.status === 502 || resp.status === 503 || resp.status === 504) {
+      return {
+        detail: `The server is temporarily unavailable or restarting (HTTP ${resp.status}). Please wait a moment and try again.`,
+      };
+    }
     return { detail: text.slice(0, 200) || `Server error (${resp.status})` };
   }
 }

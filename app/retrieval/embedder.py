@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import gc
 import logging
+import math
 from typing import Protocol
+
+import httpx
 
 from app.config import get_settings
 
@@ -114,12 +117,91 @@ class SentenceTransformerEmbedder:
         return vector.tolist()
 
 
-_embedder_instance: SentenceTransformerEmbedder | None = None
+def _l2_normalize(vec: list[float]) -> list[float]:
+    norm = math.sqrt(sum(v * v for v in vec))
+    if norm == 0.0:
+        return vec
+    return [v / norm for v in vec]
 
 
-def get_embedder() -> SentenceTransformerEmbedder:
-    """Return singleton SentenceTransformerEmbedder instance."""
+class HuggingFaceAPIEmbedder:
+    """Zero-PyTorch embedder using Hugging Face Router OpenAI-compatible embeddings API."""
+
+    def __init__(
+        self,
+        api_token: str,
+        model_name: str | None = None,
+        endpoint_url: str | None = None,
+        batch_size: int | None = None,
+    ) -> None:
+        settings = get_settings()
+        self.api_token = api_token
+        self.model_name = model_name or settings.embedding_model
+        self.endpoint_url = endpoint_url or settings.hf_embeddings_url
+        self.batch_size = min(32, batch_size or settings.embedding_batch_size)
+
+    def unload(self) -> None:
+        """No local model weights held in RAM."""
+
+    def _call_api(self, inputs: list[str]) -> list[list[float]]:
+        headers = {
+            "Authorization": f"Bearer {self.api_token}",
+            "Content-Type": "application/json",
+        }
+        payload = {"model": self.model_name, "input": inputs}
+        with httpx.Client(timeout=30.0) as client:
+            resp = client.post(self.endpoint_url, headers=headers, json=payload)
+            if resp.status_code >= 400:
+                raise RuntimeError(
+                    f"Hugging Face embeddings API returned HTTP {resp.status_code}: {resp.text[:240]}"
+                )
+            body = resp.json()
+        data = body.get("data")
+        if not isinstance(data, list) or len(data) != len(inputs):
+            raise RuntimeError("Unexpected response format from Hugging Face embeddings API.")
+        ordered = sorted(data, key=lambda item: item.get("index", 0))
+        return [_l2_normalize([float(x) for x in item["embedding"]]) for item in ordered]
+
+    def embed_texts(self, texts: list[str]) -> list[list[float]]:
+        """Embed passage chunks in small batches via HTTPS with zero local RAM overhead."""
+        if not texts:
+            return []
+        all_vectors: list[list[float]] = []
+        for start in range(0, len(texts), self.batch_size):
+            all_vectors.extend(self._call_api(texts[start : start + self.batch_size]))
+        return all_vectors
+
+    def embed_query(self, query: str) -> list[float]:
+        """Embed query using BGE retrieval instruction when applicable."""
+        text = query.strip()
+        if "bge" in self.model_name.lower() and not text.startswith(BGE_QUERY_INSTRUCTION):
+            text = f"{BGE_QUERY_INSTRUCTION}{text}"
+        return self._call_api([text])[0]
+
+
+_embedder_instance: BaseEmbedder | None = None
+
+
+def reset_embedder() -> None:
+    """Clear cached embedder singleton (used in tests or config reloads)."""
+    global _embedder_instance
+    _embedder_instance = None
+
+
+def get_embedder() -> BaseEmbedder:
+    """Return configured embedder (prefers zero-PyTorch HF API when HF_TOKEN is set)."""
     global _embedder_instance
     if _embedder_instance is None:
-        _embedder_instance = SentenceTransformerEmbedder()
+        settings = get_settings()
+        token = (settings.hf_token or "").strip()
+        use_hf = settings.embedding_provider == "hf_api" or (
+            settings.embedding_provider == "auto" and bool(token)
+        )
+        if use_hf:
+            if not token:
+                raise RuntimeError("EMBEDDING_PROVIDER='hf_api' requires HF_TOKEN to be set.")
+            logger.info("Using zero-PyTorch Hugging Face API embedder (%s).", settings.embedding_model)
+            _embedder_instance = HuggingFaceAPIEmbedder(api_token=token)
+        else:
+            _embedder_instance = SentenceTransformerEmbedder()
     return _embedder_instance

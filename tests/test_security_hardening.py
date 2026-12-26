@@ -101,3 +101,40 @@ async def test_security_headers_include_cross_domain_policy():
     assert resp.headers.get("x-permitted-cross-domain-policies") == "none"
     assert resp.headers.get("x-content-type-options") == "nosniff"
     assert resp.headers.get("x-frame-options") == "DENY"
+
+
+def test_hf_api_embedder_normalizes_and_reranker_skips_torch(monkeypatch):
+    from unittest.mock import MagicMock, patch
+
+    from app.retrieval.embedder import HuggingFaceAPIEmbedder
+    from app.retrieval.reranker import CrossEncoderReranker
+
+    fake_resp = MagicMock()
+    fake_resp.status_code = 200
+    fake_resp.json.return_value = {
+        "data": [
+            {"index": 1, "embedding": [0.0, 3.0, 4.0]},
+            {"index": 0, "embedding": [3.0, 4.0, 0.0]},
+        ]
+    }
+    mock_client = MagicMock()
+    mock_client.__enter__.return_value = mock_client
+    mock_client.post.return_value = fake_resp
+
+    with patch("app.retrieval.embedder.httpx.Client", return_value=mock_client):
+        emb = HuggingFaceAPIEmbedder(api_token="hf_test", model_name="BAAI/bge-small-en-v1.5")
+        vecs = emb.embed_texts(["first", "second"])
+    assert len(vecs) == 2
+    assert abs(vecs[0][0] - 0.6) < 1e-6
+    assert abs(vecs[1][2] - 0.8) < 1e-6
+
+    settings = get_settings()
+    monkeypatch.setattr(settings, "hf_token", "hf_test")
+    monkeypatch.setattr(settings, "low_memory_mode", True)
+    monkeypatch.setattr(settings, "embedding_provider", "auto")
+    scores = CrossEncoderReranker().score_pairs(
+        "daily meal allowance", ["employees get daily meal allowance", "unrelated weather topic"]
+    )
+    assert scores[0] > scores[1]
+    assert scores[0] >= 0.5
+

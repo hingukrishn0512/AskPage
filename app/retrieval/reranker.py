@@ -75,9 +75,29 @@ class CrossEncoderReranker:
         """Score (query, chunk_text) pairs and normalize logits to [0, 1]."""
         if not texts:
             return []
+        settings = get_settings()
+        skip_local_torch = (not settings.enable_local_reranker) or (
+            settings.low_memory_mode
+            and (
+                settings.embedding_provider == "hf_api"
+                or (settings.embedding_provider == "auto" and bool((settings.hf_token or "").strip()))
+            )
+        )
+        if skip_local_torch:
+            # Lightweight zero-PyTorch lexical overlap fallback to avoid OOM on 512 MB hosts
+            q_terms = {t for t in query.lower().split() if len(t) > 2}
+            fallback_scores: list[float] = []
+            for text in texts:
+                t_terms = {t for t in text.lower().split() if len(t) > 2}
+                if not q_terms:
+                    fallback_scores.append(0.5)
+                else:
+                    overlap = len(q_terms & t_terms) / len(q_terms)
+                    fallback_scores.append(round(min(0.95, max(0.05, overlap)), 6))
+            return fallback_scores
+
         import torch
 
-        settings = get_settings()
         model = self._load_model()
         pairs = [(query, text) for text in texts]
         with torch.inference_mode():
