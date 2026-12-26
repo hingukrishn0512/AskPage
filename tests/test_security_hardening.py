@@ -133,3 +133,45 @@ def test_hf_api_embedder_normalizes_and_reranker_skips_torch(monkeypatch):
     assert scores[0] > scores[1]
     assert scores[0] >= 0.5
 
+
+async def test_retrieve_falls_back_to_sparse_when_embedder_fails():
+    from unittest.mock import AsyncMock, patch
+
+    from app.retrieval.hybrid_search import RetrievedChunk, retrieve_from_postgres
+
+    class _FailingEmbedder:
+        def embed_texts(self, texts):
+            raise RuntimeError("HTTP 402 credits required")
+
+        def embed_query(self, query):
+            raise RuntimeError("HTTP 402 credits required")
+
+    sample_chunk = RetrievedChunk(
+        chunk_id="c1",
+        document_id="d1",
+        doc_name="roadmap.pdf",
+        page_number=1,
+        section_heading="Overview",
+        content="Day 1 covers arrays and hashing.",
+        sparse_score=0.5,
+        sparse_rank=1,
+    )
+    with (
+        patch("app.retrieval.hybrid_search.search_sparse_pg", new=AsyncMock(return_value=[])),
+        patch(
+            "app.retrieval.hybrid_search._fetch_leading_chunks_pg",
+            new=AsyncMock(return_value=[sample_chunk]),
+        ) as mock_lead,
+    ):
+        chunks, timings = await retrieve_from_postgres(
+            db=AsyncMock(),
+            query="summary",
+            mode="naive",
+            top_k=5,
+            embedder=_FailingEmbedder(),
+        )
+    assert len(chunks) == 1
+    assert chunks[0].doc_name == "roadmap.pdf"
+    assert timings["rerank_ms"] == 0.0
+    mock_lead.assert_awaited_once()
+

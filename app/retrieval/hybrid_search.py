@@ -409,6 +409,40 @@ class InMemoryHybridIndex:
         }
 
 
+_SUMMARY_HINTS = ("summary", "summarize", "summarise", "overview", "tldr", "tl;dr", "main points")
+
+
+async def _fetch_leading_chunks_pg(
+    db: AsyncSession,
+    top_k: int,
+    filters: MetadataFilter | None = None,
+) -> list[RetrievedChunk]:
+    """Return leading ordered chunks for broad summary queries when lexical matches are empty."""
+    stmt = (
+        select(Chunk, Document.filename)
+        .join(Document, Chunk.document_id == Document.id)
+        .order_by(Chunk.page_number.asc(), Chunk.chunk_index.asc())
+        .limit(top_k)
+    )
+    conds = _build_filter_conditions(filters)
+    if conds:
+        stmt = stmt.where(and_(*conds))
+    rows = (await db.execute(stmt)).all()
+    return [
+        RetrievedChunk(
+            chunk_id=str(chunk.id),
+            document_id=str(chunk.document_id),
+            doc_name=filename,
+            page_number=chunk.page_number,
+            section_heading=chunk.section_heading,
+            content=chunk.content,
+            sparse_score=0.5,
+            sparse_rank=idx,
+        )
+        for idx, (chunk, filename) in enumerate(rows, start=1)
+    ]
+
+
 async def retrieve_from_postgres(
     db: AsyncSession,
     query: str,
@@ -420,7 +454,7 @@ async def retrieve_from_postgres(
 ) -> tuple[list[RetrievedChunk], dict[str, float]]:
     """
     Production PostgreSQL retrieval pipeline:
-    - naive: pgvector cosine top-k
+    - naive: pgvector cosine top-k (falls back to tsvector if embedding API unavailable)
     - hybrid: Top-20 pgvector + Top-20 tsvector GIN -> RRF(k=60)
     - hybrid_rerank: Top-15 RRF -> Cross-Encoder reranker -> filter above threshold -> top-k
     """
@@ -429,10 +463,28 @@ async def retrieve_from_postgres(
     active_embedder = embedder or get_embedder()
 
     t_emb0 = time.perf_counter()
-    query_vec = active_embedder.embed_query(query)
+    query_vec: list[float] | None = None
+    try:
+        query_vec = active_embedder.embed_query(query)
+    except Exception as exc:
+        logger.warning(
+            "Query embedding unavailable (%s); falling back to PostgreSQL full-text search.",
+            exc,
+        )
     embed_ms = round((time.perf_counter() - t_emb0) * 1000, 2)
 
     t_ret0 = time.perf_counter()
+    if query_vec is None:
+        sparse = await search_sparse_pg(db, query, top_k=final_k, filters=filters)
+        if not sparse and any(hint in query.lower() for hint in _SUMMARY_HINTS):
+            sparse = await _fetch_leading_chunks_pg(db, top_k=final_k, filters=filters)
+        retrieve_ms = round((time.perf_counter() - t_ret0) * 1000, 2)
+        return sparse[:final_k], {
+            "embed_ms": embed_ms,
+            "retrieve_ms": retrieve_ms,
+            "rerank_ms": 0.0,
+        }
+
     if mode == "naive":
         chunks = await search_dense_pg(db, query_vec, top_k=final_k, filters=filters)
         retrieve_ms = round((time.perf_counter() - t_ret0) * 1000, 2)
