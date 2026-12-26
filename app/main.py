@@ -90,6 +90,7 @@ async def lifespan(_app: FastAPI):
     logger.info("Shutdown complete.")
 
 
+_is_prod = settings.app_env == "production"
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
@@ -97,6 +98,9 @@ app = FastAPI(
         "Production-grade Evaluated Hybrid RAG & Citation Engine with pgvector, "
         "BM25/tsvector RRF, Cross-Encoder Reranking, Observability, and Automated Evaluation."
     ),
+    docs_url=None if _is_prod else "/docs",
+    redoc_url=None if _is_prod else "/redoc",
+    openapi_url=None if _is_prod else "/openapi.json",
     lifespan=lifespan,
 )
 
@@ -116,6 +120,7 @@ async def add_security_headers(request: Request, call_next):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("X-Permitted-Cross-Domain-Policies", "none")
     response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
     if not request.url.path.startswith(("/docs", "/redoc", "/openapi.json")):
         response.headers.setdefault(

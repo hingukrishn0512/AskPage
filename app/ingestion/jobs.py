@@ -14,6 +14,8 @@ from app.ingestion.service import ingest_bytes
 logger = logging.getLogger(__name__)
 
 _JOB_TTL_SECONDS = 3600.0
+_MAX_JOBS = 500
+_ACTIVE_STATUSES = {"queued", "parsing", "embedding", "indexing"}
 
 
 @dataclass(slots=True)
@@ -52,6 +54,18 @@ class IngestJobStore:
         ]
         for jid in expired:
             del self._jobs[jid]
+        if len(self._jobs) >= _MAX_JOBS:
+            by_oldest = sorted(self._jobs.items(), key=lambda item: item[1].updated_at)
+            for jid, _ in by_oldest[: len(self._jobs) - _MAX_JOBS + 1]:
+                self._jobs.pop(jid, None)
+
+    def count_active_jobs(self, user_id: uuid.UUID) -> int:
+        uid = str(user_id)
+        with self._lock:
+            self._prune_expired(time.monotonic())
+            return sum(
+                1 for job in self._jobs.values() if job.user_id == uid and job.status in _ACTIVE_STATUSES
+            )
 
     def create_job(self, user_id: uuid.UUID, filename: str) -> IngestJob:
         now = time.monotonic()

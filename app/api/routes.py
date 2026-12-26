@@ -81,21 +81,35 @@ async def _enforce_doc_quota(db: AsyncSession, user_id: uuid.UUID, max_docs: int
         )
 
 
+def _sanitize_upload_filename(filename: str) -> str:
+    """Strip directory traversal components, control characters, and enforce length cap."""
+    base = filename.replace("\\", "/").split("/")[-1]
+    cleaned = "".join(ch for ch in base if ord(ch) >= 32 and ord(ch) != 127).strip()
+    if not cleaned:
+        raise HTTPException(status_code=400, detail="Invalid filename.")
+    if len(cleaned) > 160:
+        stem = Path(cleaned).stem[:140]
+        suffix = Path(cleaned).suffix[:16]
+        cleaned = f"{stem}{suffix}"
+    return cleaned
+
+
 def _validate_upload_bytes(filename: str | None, raw: bytes, max_mb: int) -> str:
     """Validate upload filename, size, extension, and PDF header before queuing."""
     if not filename:
         raise HTTPException(status_code=400, detail="Missing filename.")
+    safe_name = _sanitize_upload_filename(filename)
     if not raw:
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
     if len(raw) > max_mb * 1024 * 1024:
         raise HTTPException(status_code=413, detail=f"File exceeds {max_mb} MB limit.")
     try:
-        ctype = detect_content_type(filename)
+        ctype = detect_content_type(safe_name)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     if ctype == "pdf" and b"%PDF" not in raw[:1024]:
         raise HTTPException(status_code=400, detail="Invalid PDF file: missing %PDF signature.")
-    return filename
+    return safe_name
 
 
 class IngestResponse(BaseModel):
@@ -225,6 +239,11 @@ async def ingest_document_async(
     await _enforce_doc_quota(db, current_user.id, settings.max_docs_per_user)
 
     store = get_ingest_job_store()
+    if store.count_active_jobs(current_user.id) >= 3:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many files indexing simultaneously. Please wait for current uploads to finish.",
+        )
     job = store.create_job(user_id=current_user.id, filename=filename)
     task = asyncio.create_task(
         run_background_ingest_job(

@@ -12,12 +12,27 @@ from app.config import get_settings
 
 _RATE_LOCK = threading.Lock()
 _BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+_MAX_BUCKETS = 2048
 
 
 def reset_rate_limits() -> None:
     """Clear all in-memory rate-limit buckets (used in automated tests)."""
     with _RATE_LOCK:
         _BUCKETS.clear()
+
+
+def _prune_buckets(now: float, max_idle_sec: float) -> None:
+    """Drop expired/empty rate-limit buckets to prevent unbounded memory growth."""
+    stale_keys = [
+        k for k, dq in _BUCKETS.items() if not dq or (now - dq[-1]) > max_idle_sec
+    ]
+    for k in stale_keys:
+        _BUCKETS.pop(k, None)
+    if len(_BUCKETS) >= _MAX_BUCKETS:
+        # Evict oldest-activity keys first if still at cap
+        by_oldest = sorted(_BUCKETS.items(), key=lambda item: item[1][-1] if item[1] else 0.0)
+        for k, _ in by_oldest[: len(_BUCKETS) - _MAX_BUCKETS + 1]:
+            _BUCKETS.pop(k, None)
 
 
 def enforce_rate_limit(
@@ -31,6 +46,8 @@ def enforce_rate_limit(
         return
     now = time.monotonic()
     with _RATE_LOCK:
+        if len(_BUCKETS) >= _MAX_BUCKETS // 2:
+            _prune_buckets(now, max(window_sec, 3600.0))
         q = _BUCKETS[key]
         while q and (now - q[0]) > window_sec:
             q.popleft()

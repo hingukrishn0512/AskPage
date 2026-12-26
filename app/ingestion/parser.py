@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 SUPPORTED_EXTENSIONS = {".pdf", ".md", ".markdown", ".txt"}
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
+MAX_PDF_PAGES = 500
 
 
 @dataclass(slots=True)
@@ -65,6 +66,10 @@ def _parse_pdf_bytes(data: bytes) -> list[ParsedPage]:
     pages: list[ParsedPage] = []
 
     try:
+        if len(doc) > MAX_PDF_PAGES:
+            raise ValueError(
+                f"PDF exceeds maximum supported page limit ({MAX_PDF_PAGES} pages)."
+            )
         # Use structure-aware pymupdf4llm for short/medium documents (<= 30 pages);
         # switch to native fitz page extraction for large books (500+ pages) to stay sub-second.
         if len(doc) <= 30:

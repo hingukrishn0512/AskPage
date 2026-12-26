@@ -142,7 +142,12 @@ def _build_filter_conditions(filters: MetadataFilter | None) -> list:
     if filters.page_number is not None:
         conds.append(Chunk.page_number == filters.page_number)
     if filters.section_heading:
-        conds.append(Chunk.section_heading.ilike(f"%{filters.section_heading}%"))
+        escaped = (
+            filters.section_heading.replace("\\", "\\\\")
+            .replace("%", "\\%")
+            .replace("_", "\\_")
+        )
+        conds.append(Chunk.section_heading.ilike(f"%{escaped}%", escape="\\"))
     return conds
 
 
