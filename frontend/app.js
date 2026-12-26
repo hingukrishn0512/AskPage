@@ -776,19 +776,13 @@ async function checkHealth() {
   }
 }
 
-// Public Stats (Landing Page Active Users)
+// Public Benchmarks (Landing Page)
 async function loadLandingBenchmarks() {
   const wrap = document.getElementById("landingBenchmarkWrap");
   try {
     const resp = await fetch(apiUrl("/api/v1/benchmarks"));
     if (!resp.ok) throw new Error("Benchmark HTTP error");
     const data = await resp.json();
-    if (typeof data.active_users === "number") {
-      const countEl = document.getElementById("activeUsersCount");
-      if (countEl) {
-        countEl.textContent = `${data.active_users}+`;
-      }
-    }
     if (wrap) renderBenchmarkTable(wrap, data.latest_benchmark || FALLBACK_BENCHMARK);
   } catch {
     if (wrap) renderBenchmarkTable(wrap, FALLBACK_BENCHMARK);

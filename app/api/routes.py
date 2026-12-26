@@ -165,7 +165,7 @@ async def get_public_benchmarks():
             active_users = None
     return {
         "latest_benchmark": _load_latest_benchmark(),
-        "active_users": active_users if active_users is not None else 50,
+        "active_users": active_users,
     }
 
 
