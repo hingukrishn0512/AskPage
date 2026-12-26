@@ -30,9 +30,12 @@ class Settings(BaseSettings):
     # Embeddings & Reranking
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_dim: int = 384
-    embedding_batch_size: int = 64
+    embedding_batch_size: int = 16
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     embedding_device: str = "cpu"
+    enable_model_warmup: bool = False
+    low_memory_mode: bool = False
+    torch_num_threads: int = 1
 
     # Ingestion & Chunking
     chunk_target_tokens: int = 450

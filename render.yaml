@@ -10,6 +10,16 @@ services:
         value: production
       - key: EMBEDDING_DEVICE
         value: cpu
+      - key: ENABLE_MODEL_WARMUP
+        value: "false"
+      - key: LOW_MEMORY_MODE
+        value: "true"
+      - key: TORCH_NUM_THREADS
+        value: "1"
+      - key: EMBEDDING_BATCH_SIZE
+        value: "8"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
       - key: ALLOW_PASSWORD_SIGNUP_WITH_GOOGLE
         value: "false"
       - key: DATABASE_URL

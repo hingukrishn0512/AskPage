@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import gc
 import logging
-import os
 from typing import Protocol
 
 from app.config import get_settings
@@ -40,51 +40,77 @@ class SentenceTransformerEmbedder:
         self.batch_size = batch_size or settings.embedding_batch_size
         self._model = None
 
+    def unload(self) -> None:
+        """Release the loaded model from memory (used in low-memory environments)."""
+        if self._model is not None:
+            self._model = None
+            gc.collect()
+
     def _load_model(self):
         if self._model is None:
+            settings = get_settings()
+            if settings.low_memory_mode:
+                from app.retrieval.reranker import get_reranker
+
+                get_reranker().unload()
+
             import torch
             from sentence_transformers import SentenceTransformer
 
             if self.device == "cpu":
                 try:
-                    threads = max(4, min(8, os.cpu_count() or 4))
-                    torch.set_num_threads(threads)
+                    torch.set_num_threads(max(1, settings.torch_num_threads))
                 except RuntimeError:
                     pass
             logger.info("Loading embedding model %s on %s...", self.model_name, self.device)
+            load_kwargs = {"device": self.device, "model_kwargs": {"low_cpu_mem_usage": True}}
             try:
                 self._model = SentenceTransformer(
-                    self.model_name, device=self.device, local_files_only=True
+                    self.model_name, local_files_only=True, **load_kwargs
                 )
-            except Exception:
+            except TypeError:
                 self._model = SentenceTransformer(self.model_name, device=self.device)
+            except Exception:
+                try:
+                    self._model = SentenceTransformer(self.model_name, **load_kwargs)
+                except TypeError:
+                    self._model = SentenceTransformer(self.model_name, device=self.device)
+            gc.collect()
         return self._model
 
     def embed_texts(self, texts: list[str]) -> list[list[float]]:
         """Embed passage chunks in batches with L2 normalization."""
         if not texts:
             return []
+        import torch
+
         model = self._load_model()
-        vectors = model.encode(
-            texts,
-            batch_size=self.batch_size,
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
-        return [vec.tolist() for vec in vectors]
+        with torch.inference_mode():
+            vectors = model.encode(
+                texts,
+                batch_size=self.batch_size,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            )
+        result = [vec.tolist() for vec in vectors]
+        gc.collect()
+        return result
 
     def embed_query(self, query: str) -> list[float]:
         """Embed query using BGE retrieval instruction when applicable."""
+        import torch
+
         model = self._load_model()
         text = query.strip()
         if "bge" in self.model_name.lower() and not text.startswith(BGE_QUERY_INSTRUCTION):
             text = f"{BGE_QUERY_INSTRUCTION}{text}"
-        vector = model.encode(
-            [text],
-            batch_size=1,
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )[0]
+        with torch.inference_mode():
+            vector = model.encode(
+                [text],
+                batch_size=1,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            )[0]
         return vector.tolist()
 
 

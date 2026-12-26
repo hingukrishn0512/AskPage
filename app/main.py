@@ -70,14 +70,17 @@ async def lifespan(_app: FastAPI):
             if settings.app_env == "production":
                 raise
 
-        async def _bg_warmup() -> None:
-            try:
-                await asyncio.to_thread(_warmup_models_sync)
-                logger.info("Embedding and Cross-Encoder models warmed up.")
-            except Exception as exc:
-                logger.warning("Model warmup skipped: %s", exc)
+        if settings.enable_model_warmup:
+            async def _bg_warmup() -> None:
+                try:
+                    await asyncio.to_thread(_warmup_models_sync)
+                    logger.info("Embedding and Cross-Encoder models warmed up.")
+                except Exception as exc:
+                    logger.warning("Model warmup skipped: %s", exc)
 
-        warmup_task = asyncio.create_task(_bg_warmup())
+            warmup_task = asyncio.create_task(_bg_warmup())
+        else:
+            logger.info("Model warmup disabled (lazy load on first request to save RAM).")
 
     yield
 
