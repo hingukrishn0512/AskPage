@@ -1,12 +1,12 @@
 :root {
-  /* Light Mode: Warm Cream + Obsidian Black + Burnt Orange */
-  --bg: #e7dec8;
-  --bg-alt: #dcd0b4;
-  --surface: #f1e8d4;
+  /* Light Mode: Soft Warm Cream + Obsidian Black + Burnt Orange */
+  --bg: #f4f1ea;
+  --bg-alt: #ece7dc;
+  --surface: #fbfaf6;
   --surface-dark: #161614;
-  --nav-bg: rgba(231, 222, 200, 0.93);
-  --border: #cbbd9e;
-  --border-strong: #b2a280;
+  --nav-bg: rgba(244, 241, 234, 0.93);
+  --border: #ded8cb;
+  --border-strong: #c8bfb0;
 
   --ink: #1a1816;
   --ink-soft: #3a342c;
@@ -15,7 +15,7 @@
   --accent: #d9531e;
   --accent-hover: #ba4213;
   --accent-ink: #faf5ea;
-  --accent-soft: #f2dccb;
+  --accent-soft: #f9e9df;
   --accent-border: #dfab89;
 
   --showcase-bg: #161614;
@@ -1129,6 +1129,25 @@ textarea:focus,
   border-radius: var(--radius-sm);
 }
 
+.form-error.is-info {
+  color: var(--warn);
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 32%, var(--border));
+}
+
+.google-login-hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: center;
+}
+
+.google-login-hint strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
 .text-link {
   margin-top: 20px;
   background: none;
@@ -1141,6 +1160,274 @@ textarea:focus,
 
 .text-link:hover {
   color: var(--ink);
+}
+
+/* Signing You In Transition View (inherits Light/Dark theme tokens) */
+.signing-in-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.signing-in-card {
+  max-width: min(26.5rem, 94vw);
+  text-align: center;
+  padding: clamp(2rem, 4.5vw, 2.75rem) clamp(1.5rem, 3.8vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: signingCardEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes signingCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.signing-in-orb {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  margin-bottom: 22px;
+  display: grid;
+  place-items: center;
+}
+
+.signing-in-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid var(--border);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+  animation: signingSpin 1.15s linear infinite;
+}
+
+.signing-in-ring-inner {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--accent-border);
+  opacity: 0.75;
+  animation: signingSpinReverse 3.2s linear infinite;
+}
+
+.signing-in-mark {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(26, 24, 22, 0.14);
+  transition: background 0.24s ease, color 0.24s ease, transform 0.24s ease;
+}
+
+html[data-theme="dark"] .signing-in-mark {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+.signing-in-orb.is-ready .signing-in-ring {
+  animation: none;
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  transition: border-color 0.24s ease, background 0.24s ease;
+}
+
+.signing-in-orb.is-ready .signing-in-ring-inner {
+  animation: none;
+  opacity: 0;
+}
+
+.signing-in-orb.is-ready .signing-in-mark {
+  background: var(--ok);
+  color: var(--accent-ink);
+  transform: scale(1.04);
+}
+
+html[data-theme="dark"] .signing-in-orb.is-ready .signing-in-mark {
+  background: var(--ok);
+  color: #0b140f;
+}
+
+@keyframes signingSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes signingSpinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+.signing-in-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.signing-in-card h2 {
+  margin: 0 0 8px;
+}
+
+.signing-in-sub {
+  margin: 0 0 22px;
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.signing-in-progress {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.signing-in-progress-fill {
+  position: relative;
+  width: 28%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease;
+}
+
+.signing-in-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  animation: signingShimmer 1.35s ease-in-out infinite;
+}
+
+.signing-in-progress-fill.is-done {
+  background: var(--ok);
+}
+
+.signing-in-progress-fill.is-done::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes signingShimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.signing-in-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.signing-step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.signing-step-dot {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.signing-step.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.signing-step.active .signing-step-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.signing-step.done {
+  background: var(--ok-soft);
+  border-color: color-mix(in srgb, var(--ok) 32%, var(--border));
+  color: var(--ink);
+}
+
+.signing-step.done .signing-step-dot {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .signing-step.done .signing-step-dot {
+  color: #0b140f;
+}
+
+.signing-in-foot {
+  margin: 18px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signing-in-card,
+  .signing-in-ring,
+  .signing-in-ring-inner,
+  .signing-in-progress-fill::after {
+    animation: none;
+  }
 }
 
 /* Workspace View */
@@ -2133,7 +2420,36 @@ textarea:focus,
 .google-btn-slot {
   display: flex;
   justify-content: center;
-  min-height: 44px;
+  align-items: center;
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 40px;
+  border-radius: 999px;
+  transition: box-shadow 0.25s ease;
+}
+
+.google-btn-slot.highlight-pulse {
+  animation: googleBtnPulse 0.9s ease-out 2;
+}
+
+@keyframes googleBtnPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 48%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .google-btn-slot.highlight-pulse {
+    animation: none;
+    box-shadow: 0 0 0 3px var(--accent-border);
+  }
 }
 
 .google-only-notice {

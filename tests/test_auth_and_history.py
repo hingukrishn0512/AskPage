@@ -551,6 +551,14 @@ async def test_google_auth_config_signin_prehijack_guard_and_lifecycle():
                 assert g_body["user"]["auth_provider"] == "google"
                 assert existing_unverified.password_hash.startswith("!")
 
+                # Password login on Google-only account returns generic 401 (no enumeration leak)
+                pw_login = await client.post(
+                    "/api/v1/auth/login",
+                    json={"email": "alice@gmail.com", "password": "SomePassword!123"},
+                )
+                assert pw_login.status_code == 401
+                assert pw_login.json()["detail"] == "Invalid email or password."
+
                 # Authenticated Google-only user can delete account via confirm_email + DELETE
                 app.dependency_overrides[get_current_user] = lambda: existing_unverified
                 bad_del = await client.request(

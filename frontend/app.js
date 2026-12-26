@@ -193,10 +193,12 @@ const MODE_LABELS = {
 // DOM References
 const landingView = document.getElementById("landingView");
 const authView = document.getElementById("authView");
+const signingInView = document.getElementById("signingInView");
 const workspaceView = document.getElementById("workspaceView");
 
 const publicNav = document.getElementById("publicNav");
 const privateNav = document.getElementById("privateNav");
+let authTransitionSeq = 0;
 
 // Interactive Pipeline Stage Selector
 document.querySelectorAll(".pipe-node").forEach((node) => {
@@ -288,6 +290,8 @@ function setAuthMode(mode) {
   const googleSection = document.getElementById("googleAuthSection");
   const googleOnlyNotice = document.getElementById("googleOnlyNotice");
   const authOrDivider = document.getElementById("authOrDivider");
+  const googleLoginHint = document.getElementById("googleLoginHint");
+  authError.classList.remove("is-info");
 
   if (googleSection) {
     googleSection.classList.toggle("hidden", !authConfig.google_enabled);
@@ -303,6 +307,7 @@ function setAuthMode(mode) {
       authConfig.google_enabled && !authConfig.password_signup_enabled;
     if (authFormEl) authFormEl.classList.toggle("hidden", googleRequiredForSignup);
     if (googleOnlyNotice) googleOnlyNotice.classList.toggle("hidden", !googleRequiredForSignup);
+    if (googleLoginHint) googleLoginHint.classList.add("hidden");
     if (authOrDivider) authOrDivider.classList.toggle("hidden", googleRequiredForSignup);
     authSubtitle.textContent = googleRequiredForSignup
       ? "Continue with Google to verify your email and create your private vault."
@@ -314,6 +319,7 @@ function setAuthMode(mode) {
     nameFieldWrap.classList.add("hidden");
     if (authFormEl) authFormEl.classList.remove("hidden");
     if (googleOnlyNotice) googleOnlyNotice.classList.add("hidden");
+    if (googleLoginHint) googleLoginHint.classList.toggle("hidden", !authConfig.google_enabled);
     if (authOrDivider) authOrDivider.classList.toggle("hidden", !authConfig.google_enabled);
     authPasswordInput.setAttribute("autocomplete", "current-password");
     authTitle.textContent = "Welcome back";
@@ -328,21 +334,149 @@ function openAuth(mode) {
 }
 
 function showView(name) {
-  [landingView, authView, workspaceView].forEach((v) => v.classList.add("hidden"));
+  [landingView, authView, signingInView, workspaceView].forEach((v) => {
+    if (v) v.classList.add("hidden");
+  });
   if (name === "landing") {
+    authTransitionSeq += 1;
     landingView.classList.remove("hidden");
     publicNav.classList.remove("hidden");
     privateNav.classList.add("hidden");
     revealAllLandingSections();
   } else if (name === "auth") {
+    authTransitionSeq += 1;
     authView.classList.remove("hidden");
     publicNav.classList.remove("hidden");
+    privateNav.classList.add("hidden");
+  } else if (name === "signing-in") {
+    if (signingInView) signingInView.classList.remove("hidden");
+    publicNav.classList.add("hidden");
     privateNav.classList.add("hidden");
   } else if (name === "workspace") {
     workspaceView.classList.remove("hidden");
     publicNav.classList.add("hidden");
     privateNav.classList.remove("hidden");
   }
+}
+
+const SIGNING_IN_COPY = {
+  login: {
+    eyebrow: "SECURE SIGN-IN",
+    title: "Signing you in…",
+    subtitle: "Verifying your credentials and preparing your private document vault.",
+    verifyLabel: "Verifying your credentials",
+    doneTitle: "Welcome back",
+    doneSubtitle: "Your private vault is ready. Opening AskPage…",
+  },
+  register: {
+    eyebrow: "CREATING ACCOUNT",
+    title: "Creating your account…",
+    subtitle: "Setting up your private document vault and query history.",
+    verifyLabel: "Creating your account profile",
+    doneTitle: "You're all set",
+    doneSubtitle: "Your private vault is ready. Opening AskPage…",
+  },
+  google: {
+    eyebrow: "GOOGLE SIGN-IN",
+    title: "Signing you in…",
+    subtitle: "Confirming your verified Google account and loading your vault.",
+    verifyLabel: "Verifying your Google account",
+    doneTitle: "Signed in with Google",
+    doneSubtitle: "Your private vault is ready. Opening AskPage…",
+  },
+};
+
+function setSigningInStepState(stepName, state, defaultNum) {
+  const stepEl = document.querySelector(`#signingInSteps .signing-step[data-step="${stepName}"]`);
+  if (!stepEl) return;
+  stepEl.classList.remove("active", "done");
+  const dot = stepEl.querySelector(".signing-step-dot");
+  if (state === "done") {
+    stepEl.classList.add("done");
+    if (dot) dot.textContent = "✓";
+  } else if (state === "active") {
+    stepEl.classList.add("active");
+    if (dot) dot.textContent = defaultNum;
+  } else if (dot) {
+    dot.textContent = defaultNum;
+  }
+}
+
+function showSigningInView(flow = "login") {
+  const copy = SIGNING_IN_COPY[flow] || SIGNING_IN_COPY.login;
+  const orb = document.getElementById("signingInOrb");
+  const mark = document.getElementById("signingInMark");
+  const eyebrow = document.getElementById("signingInEyebrow");
+  const title = document.getElementById("signingInTitle");
+  const subtitle = document.getElementById("signingInSubtitle");
+  const verifyLabel = document.getElementById("signingStepVerifyLabel");
+  const fill = document.getElementById("signingInProgressFill");
+
+  if (orb) orb.classList.remove("is-ready");
+  if (mark) mark.textContent = "A";
+  if (eyebrow) eyebrow.textContent = copy.eyebrow;
+  if (title) title.textContent = copy.title;
+  if (subtitle) subtitle.textContent = copy.subtitle;
+  if (verifyLabel) verifyLabel.textContent = copy.verifyLabel;
+  if (fill) {
+    fill.classList.remove("is-done");
+    fill.style.width = "32%";
+  }
+  setSigningInStepState("verify", "active", "01");
+  setSigningInStepState("vault", "pending", "02");
+  setSigningInStepState("workspace", "pending", "03");
+
+  authTransitionSeq += 1;
+  const seq = authTransitionSeq;
+  showView("signing-in");
+  return { seq, startedAt: performance.now(), copy };
+}
+
+function waitMs(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function completeSigningInAndEnterWorkspace(data, transition) {
+  localStorage.setItem(TOKEN_KEY, data.access_token);
+  currentUser = data.user;
+
+  if (!transition || transition.seq !== authTransitionSeq) {
+    enterWorkspace();
+    return;
+  }
+
+  const fill = document.getElementById("signingInProgressFill");
+  setSigningInStepState("verify", "done", "01");
+  setSigningInStepState("vault", "active", "02");
+  if (fill) fill.style.width = "68%";
+
+  const elapsed = performance.now() - transition.startedAt;
+  const minVerifyMs = 450;
+  if (elapsed < minVerifyMs) {
+    await waitMs(minVerifyMs - elapsed);
+  }
+  if (transition.seq !== authTransitionSeq) return;
+
+  setSigningInStepState("vault", "done", "02");
+  setSigningInStepState("workspace", "done", "03");
+  if (fill) {
+    fill.style.width = "100%";
+    fill.classList.add("is-done");
+  }
+  const orb = document.getElementById("signingInOrb");
+  const mark = document.getElementById("signingInMark");
+  const title = document.getElementById("signingInTitle");
+  const subtitle = document.getElementById("signingInSubtitle");
+  const eyebrow = document.getElementById("signingInEyebrow");
+  if (orb) orb.classList.add("is-ready");
+  if (mark) mark.textContent = "✓";
+  if (eyebrow) eyebrow.textContent = "VERIFIED";
+  if (title) title.textContent = transition.copy.doneTitle;
+  if (subtitle) subtitle.textContent = transition.copy.doneSubtitle;
+
+  await waitMs(520);
+  if (transition.seq !== authTransitionSeq) return;
+  enterWorkspace();
 }
 
 // Workspace sub-tabs & Account Navigation
@@ -397,9 +531,19 @@ async function safeParseJson(resp) {
   }
 }
 
+function pulseGoogleButton() {
+  const slot = document.getElementById("googleButtonSlot");
+  if (!slot) return;
+  slot.classList.remove("highlight-pulse");
+  void slot.offsetWidth;
+  slot.classList.add("highlight-pulse");
+  setTimeout(() => slot.classList.remove("highlight-pulse"), 1900);
+}
+
 document.getElementById("authForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   authError.classList.add("hidden");
+  authError.classList.remove("is-info");
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
   const full_name = document.getElementById("authName").value.trim();
@@ -408,6 +552,8 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
   const payload = authMode === "register" ? { email, password, full_name } : { email, password };
 
   authSubmitBtn.disabled = true;
+  const flow = authMode === "register" ? "register" : "login";
+  const transition = showSigningInView(flow);
   try {
     const resp = await fetch(apiUrl(endpoint), {
       method: "POST",
@@ -419,13 +565,22 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
       const msg = Array.isArray(data.detail)
         ? data.detail.map((d) => d.msg || JSON.stringify(d)).join("; ")
         : data.detail || "Authentication failed";
-      throw new Error(msg);
+      const err = new Error(msg);
+      err.status = resp.status;
+      throw err;
     }
-    localStorage.setItem(TOKEN_KEY, data.access_token);
-    currentUser = data.user;
-    enterWorkspace();
+    await completeSigningInAndEnterWorkspace(data, transition);
   } catch (err) {
-    authError.textContent = err.message;
+    showView("auth");
+    if (flow === "login" && err.status === 401 && authConfig.google_enabled) {
+      authError.textContent =
+        "Couldn't sign in with those credentials. Check your email and password — or if you joined with Google, click Continue with Google above.";
+      authError.classList.add("is-info");
+      pulseGoogleButton();
+    } else {
+      authError.textContent = err.message;
+      authError.classList.remove("is-info");
+    }
     authError.classList.remove("hidden");
   } finally {
     authSubmitBtn.disabled = false;
@@ -511,6 +666,7 @@ function logout() {
 async function handleGoogleCredentialResponse(response) {
   if (!response || !response.credential) return;
   authError.classList.add("hidden");
+  const transition = showSigningInView("google");
   try {
     const resp = await fetch(apiUrl("/api/v1/auth/google"), {
       method: "POST",
@@ -519,10 +675,9 @@ async function handleGoogleCredentialResponse(response) {
     });
     const data = await safeParseJson(resp);
     if (!resp.ok) throw new Error(data.detail || "Google Sign-In failed.");
-    localStorage.setItem(TOKEN_KEY, data.access_token);
-    currentUser = data.user;
-    enterWorkspace();
+    await completeSigningInAndEnterWorkspace(data, transition);
   } catch (err) {
+    showView("auth");
     authError.textContent = err.message;
     authError.classList.remove("hidden");
   }

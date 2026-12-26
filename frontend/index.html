@@ -251,6 +251,9 @@
           <p id="googleOnlyNotice" class="google-only-notice hidden">
             New accounts verify automatically with Google so fake emails cannot be created.
           </p>
+          <p id="googleLoginHint" class="google-login-hint hidden">
+            Joined with Google? Use <strong>Continue with Google</strong> above &mdash; you can add a password later in Account &amp; Security.
+          </p>
           <div id="authOrDivider" class="auth-divider"><span>or use email &amp; password</span></div>
         </div>
 
@@ -275,6 +278,46 @@
         </form>
 
         <button type="button" id="authBackBtn" class="text-link">&larr; Back to home</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2B: SIGNING IN / PREPARING WORKSPACE TRANSITION -->
+  <main id="signingInView" class="view hidden" role="status" aria-live="polite" aria-busy="true">
+    <section class="auth-wrapper signing-in-wrapper">
+      <div class="auth-card signing-in-card">
+        <div class="signing-in-orb" id="signingInOrb" aria-hidden="true">
+          <div class="signing-in-ring"></div>
+          <div class="signing-in-ring-inner"></div>
+          <div class="signing-in-mark" id="signingInMark">A</div>
+        </div>
+
+        <span class="signing-in-eyebrow" id="signingInEyebrow">SECURE SIGN-IN</span>
+        <h2 id="signingInTitle">Signing you in&hellip;</h2>
+        <p id="signingInSubtitle" class="auth-sub signing-in-sub">
+          Verifying your credentials and preparing your private document vault.
+        </p>
+
+        <div class="signing-in-progress" aria-hidden="true">
+          <div class="signing-in-progress-fill" id="signingInProgressFill"></div>
+        </div>
+
+        <ol class="signing-in-steps" id="signingInSteps">
+          <li class="signing-step active" data-step="verify">
+            <span class="signing-step-dot" aria-hidden="true">01</span>
+            <span class="signing-step-label" id="signingStepVerifyLabel">Verifying your identity</span>
+          </li>
+          <li class="signing-step" data-step="vault">
+            <span class="signing-step-dot" aria-hidden="true">02</span>
+            <span class="signing-step-label">Unlocking your private vault</span>
+          </li>
+          <li class="signing-step" data-step="workspace">
+            <span class="signing-step-dot" aria-hidden="true">03</span>
+            <span class="signing-step-label">Opening your workspace</span>
+          </li>
+        </ol>
+
+        <p class="signing-in-foot">Encrypted session &bull; Isolated private vault</p>
       </div>
     </section>
   </main>

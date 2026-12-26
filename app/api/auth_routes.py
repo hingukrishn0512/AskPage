@@ -319,7 +319,7 @@ async def login_user(
         constant_time_dummy_verify()
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="This account uses Google Sign-In. Click Continue with Google to sign in.",
+            detail="Invalid email or password.",
         )
     if not verify_password(req.password, user.password_hash):
         raise HTTPException(
