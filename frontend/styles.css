@@ -1794,6 +1794,12 @@ html[data-theme="dark"] .signing-step.done .signing-step-dot {
   background: var(--accent-soft);
 }
 
+.history-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent-border);
+}
+
 .history-q {
   font-weight: 500;
   display: -webkit-box;

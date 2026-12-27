@@ -1211,6 +1211,14 @@ async function loadHistory() {
   list.querySelectorAll(".history-item").forEach((el) => {
     el.addEventListener("click", () => {
       const item = items[Number(el.dataset.idx)];
+      list.querySelectorAll(".history-item").forEach((node) => node.classList.remove("active"));
+      el.classList.add("active");
+      const thread = document.getElementById("qaThread");
+      if (thread) {
+        thread.innerHTML = "";
+        thread.classList.add("hidden");
+      }
+      lastCompletedTurn = null;
       renderQueryResult({
         query: item.query || item.question || "",
         mode: item.mode,
@@ -1332,10 +1340,16 @@ document.getElementById("queryForm").addEventListener("submit", async (e) => {
   const query = queryInput.value.trim();
   if (!query) return;
 
-  if (lastCompletedTurn) {
-    appendTurnToThread(lastCompletedTurn);
-    lastCompletedTurn = null;
+  // Show only the active query/answer in the center pane; previous turns live in Query History
+  const thread = document.getElementById("qaThread");
+  if (thread) {
+    thread.innerHTML = "";
+    thread.classList.add("hidden");
   }
+  document.querySelectorAll("#historyList .history-item.active").forEach((el) => {
+    el.classList.remove("active");
+  });
+  lastCompletedTurn = null;
 
   const mode = selectedMode;
   const checkedIds = Array.from(selectedDocIds);
