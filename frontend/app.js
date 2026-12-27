@@ -795,7 +795,94 @@ async function loadLandingBenchmarks() {
   }
 }
 
+function formatDurationHuman(ms) {
+  const num = Number(ms || 0);
+  if (!Number.isFinite(num) || num <= 0) return "0 ms";
+  if (num < 1000) return `${Math.round(num)} ms`;
+  return `${(num / 1000).toFixed(1)} s`;
+}
+
+function friendlyModeLabel(mode) {
+  return MODE_LABELS[mode] || mode || "Search";
+}
+
+function renderBenchmarkChart(container, bm) {
+  if (!container) return;
+  if (!bm || !bm.modes || !bm.modes.length) {
+    container.innerHTML = `<div class="empty-state">No benchmark data available yet.</div>`;
+    return;
+  }
+  const toPct = (v) => Math.max(0, Math.min(100, Number(v || 0) * 100));
+  container.innerHTML = bm.modes
+    .map((m) => {
+      const isRec = m.mode === "hybrid_rerank";
+      const faith = toPct(m.faithfulness);
+      const cite = toPct(m.citation_accuracy);
+      const recall = toPct(m.recall_at_5);
+      return `
+      <div class="bench-chart-group${isRec ? " is-recommended" : ""}">
+        <div class="bench-chart-head">
+          <div class="bench-chart-name">
+            <strong class="${isRec ? "text-orange" : ""}">${escapeHtml(friendlyModeLabel(m.mode))}</strong>
+            ${isRec ? '<span class="ws-mode-pill">Recommended</span>' : ""}
+          </div>
+          <span class="mode-sub-tag">${escapeHtml(m.mode)}</span>
+        </div>
+        <div class="chart-bars">
+          <div class="chart-bar-row">
+            <span class="chart-bar-lbl">Answer Accuracy</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill primary" style="width:${faith.toFixed(1)}%"></div></div>
+            <span class="chart-bar-val">${faith.toFixed(1)}%</span>
+          </div>
+          <div class="chart-bar-row">
+            <span class="chart-bar-lbl">Citation Proof</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill secondary" style="width:${cite.toFixed(1)}%"></div></div>
+            <span class="chart-bar-val">${cite.toFixed(1)}%</span>
+          </div>
+          <div class="chart-bar-row">
+            <span class="chart-bar-lbl">Right Page Found</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill neutral" style="width:${recall.toFixed(1)}%"></div></div>
+            <span class="chart-bar-val">${recall.toFixed(1)}%</span>
+          </div>
+        </div>
+      </div>`;
+    })
+    .join("");
+}
+
+function renderLatencyChart(container, traces) {
+  if (!container) return;
+  if (!traces || !traces.length) {
+    container.innerHTML = `<div class="empty-state">Ask a question in your Workspace to see your speed chart here.</div>`;
+    return;
+  }
+  const recent = traces.slice(0, 7);
+  const maxMs = Math.max(100, ...recent.map((t) => Number(t.total_ms || 0)));
+  container.innerHTML = `
+    <div class="latency-chart-list">
+      ${recent
+        .map((t, idx) => {
+          const totalMs = Number(t.total_ms || 0);
+          const widthPct = Math.max(6, Math.min(100, (totalMs / maxMs) * 100));
+          const modeCls = t.abstained ? "abstained" : t.mode === "hybrid_rerank" ? "primary" : "secondary";
+          const statusText = t.abstained ? "Refused to guess" : friendlyModeLabel(t.mode);
+          return `
+        <div class="latency-row">
+          <div class="latency-meta">
+            <span class="latency-q">#${recent.length - idx} &bull; ${escapeHtml(statusText)}</span>
+            <strong class="latency-val">${formatDurationHuman(totalMs)}</strong>
+          </div>
+          <div class="chart-bar-track">
+            <div class="chart-bar-fill ${modeCls}" style="width:${widthPct.toFixed(1)}%"></div>
+          </div>
+        </div>`;
+        })
+        .join("")}
+    </div>`;
+}
+
 function renderBenchmarkTable(container, bm) {
+  if (!container) return;
   if (!bm || !bm.modes || !bm.modes.length) {
     container.innerHTML = `<div class="skeleton-line">Run evals/run_eval.py to generate benchmark metrics.</div>`;
     return;
@@ -805,13 +892,13 @@ function renderBenchmarkTable(container, bm) {
     <table class="data-table">
       <thead>
         <tr>
-          <th>Retrieval Strategy</th>
-          <th>Recall@5</th>
-          <th>MRR</th>
-          <th>Faithfulness</th>
-          <th>Citation Acc</th>
-          <th>Abstention Acc</th>
-          <th>p95 Latency</th>
+          <th>Search Mode</th>
+          <th>Right Page Found</th>
+          <th>First-Hit Score</th>
+          <th>Answer Accuracy</th>
+          <th>Citation Proof</th>
+          <th>Refuses Bad Guesses</th>
+          <th>Typical Speed</th>
         </tr>
       </thead>
       <tbody>
@@ -819,13 +906,16 @@ function renderBenchmarkTable(container, bm) {
           .map(
             (m) => `
           <tr>
-            <td><strong class="${m.mode === "hybrid_rerank" ? "text-orange" : ""}">${escapeHtml(m.mode)}</strong></td>
+            <td>
+              <strong class="${m.mode === "hybrid_rerank" ? "text-orange" : ""}">${escapeHtml(friendlyModeLabel(m.mode))}</strong>
+              <div class="mode-sub-tag">${escapeHtml(m.mode)}</div>
+            </td>
             <td>${fmtPct(m.recall_at_5)}</td>
-            <td>${Number(m.mrr).toFixed(3)}</td>
-            <td>${fmtPct(m.faithfulness)}</td>
+            <td>${Number(m.mrr).toFixed(2)} / 1.00</td>
+            <td><strong>${fmtPct(m.faithfulness)}</strong></td>
             <td>${fmtPct(m.citation_accuracy)}</td>
             <td>${fmtPct(m.abstention_accuracy)}</td>
-            <td>${Number(m.p95_latency_ms).toFixed(0)} ms</td>
+            <td>${formatDurationHuman(m.p95_latency_ms)}</td>
           </tr>`
           )
           .join("")}
@@ -1633,48 +1723,89 @@ function renderCitations(citations) {
 document.getElementById("refreshMetricsBtn").addEventListener("click", loadMetricsDashboard);
 
 async function loadMetricsDashboard() {
-  const resp = await apiFetch("/api/v1/metrics");
-  if (!resp.ok) return;
-  const data = await safeParseJson(resp);
+  // Immediately render benchmark chart & table so the page never appears empty while loading
+  renderBenchmarkChart(document.getElementById("benchmarkChartContainer"), FALLBACK_BENCHMARK);
+  renderBenchmarkTable(document.getElementById("benchmarkContainer"), FALLBACK_BENCHMARK);
+
+  let data = null;
+  try {
+    const resp = await apiFetch("/api/v1/metrics");
+    if (!resp.ok) return;
+    data = await safeParseJson(resp);
+  } catch {
+    return;
+  }
 
   const agg = data.aggregate || data;
+  const traces = data.recent_traces || [];
+  const avgSearchMs = traces.length
+    ? traces.reduce((acc, t) => acc + Number(t.retrieve_ms || 0) + Number(t.rerank_ms || 0), 0) /
+      traces.length
+    : Number(agg.avg_retrieve_ms ?? 0) + Number(agg.avg_rerank_ms ?? 0);
+
   document.getElementById("kpiGrid").innerHTML = `
-    <div class="kpi-card"><div class="kpi-label">Logged Queries</div><div class="kpi-value">${agg.total_queries ?? 0}</div></div>
-    <div class="kpi-card"><div class="kpi-label">Avg Total Latency</div><div class="kpi-value">${Math.round(agg.avg_total_ms ?? 0)} ms</div></div>
-    <div class="kpi-card"><div class="kpi-label">Avg Rerank Latency</div><div class="kpi-value">${Math.round(agg.avg_rerank_ms ?? 0)} ms</div></div>
-    <div class="kpi-card"><div class="kpi-label">Abstention Rate</div><div class="kpi-value">${((agg.abstention_rate ?? 0) * 100).toFixed(1)}%</div></div>
+    <div class="kpi-card">
+      <div class="kpi-label">Questions Asked</div>
+      <div class="kpi-value">${agg.total_queries ?? 0}</div>
+      <div class="kpi-hint">Saved privately in your account</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg Response Time</div>
+      <div class="kpi-value">${formatDurationHuman(agg.avg_total_ms ?? 0)}</div>
+      <div class="kpi-hint">From clicking Ask to final answer</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg Search Speed</div>
+      <div class="kpi-value">${formatDurationHuman(avgSearchMs)}</div>
+      <div class="kpi-hint">Time spent finding the best pages</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Refused to Guess</div>
+      <div class="kpi-value">${((agg.abstention_rate ?? 0) * 100).toFixed(1)}%</div>
+      <div class="kpi-hint">Honest stops when info was missing</div>
+    </div>
   `;
 
-  renderBenchmarkTable(
-    document.getElementById("benchmarkContainer"),
-    data.latest_benchmark || FALLBACK_BENCHMARK
-  );
+  const bm = data.latest_benchmark || FALLBACK_BENCHMARK;
+  renderBenchmarkChart(document.getElementById("benchmarkChartContainer"), bm);
+  renderBenchmarkTable(document.getElementById("benchmarkContainer"), bm);
+  renderLatencyChart(document.getElementById("latencyChartContainer"), traces);
 
-  const traces = data.recent_traces || [];
   const tracesWrap = document.getElementById("tracesContainer");
   if (!traces.length) {
-    tracesWrap.innerHTML = `<div class="empty-state">No live query traces recorded yet. Ask a question first!</div>`;
+    tracesWrap.innerHTML = `<div class="empty-state">No questions recorded yet. Ask a question in your Workspace first!</div>`;
     return;
   }
   tracesWrap.innerHTML = `
     <table class="data-table">
       <thead>
-        <tr><th>Mode</th><th>Abstained</th><th>Retrieve</th><th>Rerank</th><th>Total</th><th>Tokens (In/Out)</th></tr>
+        <tr>
+          <th>Search Mode</th>
+          <th>Result</th>
+          <th>Finding Pages</th>
+          <th>Total Time</th>
+          <th>Text Size (In / Out)</th>
+        </tr>
       </thead>
       <tbody>
         ${traces
           .slice(0, 15)
-          .map(
-            (t) => `
+          .map((t) => {
+            const findMs = Number(t.retrieve_ms || 0) + Number(t.rerank_ms || 0);
+            const pillCls = t.abstained ? "status-pill abstain" : "status-pill ok";
+            const pillText = t.abstained ? "Refused to guess" : "Answered";
+            return `
           <tr>
-            <td><strong>${escapeHtml(t.mode)}</strong></td>
-            <td>${t.abstained ? "Yes" : "No"}</td>
-            <td>${Math.round(t.retrieve_ms)} ms</td>
-            <td>${Math.round(t.rerank_ms)} ms</td>
-            <td>${Math.round(t.total_ms)} ms</td>
-            <td>${t.tokens_in} / ${t.tokens_out}</td>
-          </tr>`
-          )
+            <td>
+              <strong>${escapeHtml(friendlyModeLabel(t.mode))}</strong>
+              <div class="mode-sub-tag">${escapeHtml(t.mode)}</div>
+            </td>
+            <td><span class="${pillCls}">${pillText}</span></td>
+            <td>${formatDurationHuman(findMs)}</td>
+            <td><strong>${formatDurationHuman(t.total_ms)}</strong></td>
+            <td>${t.tokens_in ?? 0} / ${t.tokens_out ?? 0} tokens</td>
+          </tr>`;
+          })
           .join("")}
       </tbody>
     </table>

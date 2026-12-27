@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AskPage — Evaluated Hybrid RAG &amp; Page-Verified Answers</title>
-  <link rel="stylesheet" href="/styles.css?v=3" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -489,21 +489,80 @@
 
     <section id="ws-metrics" class="ws-section hidden">
       <div class="metrics-container">
+        <div class="metrics-page-head">
+          <div>
+            <h2>Search Quality &amp; Activity</h2>
+            <p class="hint">See how fast AskPage answers your questions&mdash;and how each search mode compares on accuracy, proof, and honesty.</p>
+          </div>
+          <button type="button" id="refreshMetricsBtn" class="btn btn-outline btn-sm">Refresh Data</button>
+        </div>
+
         <div class="kpi-grid" id="kpiGrid"></div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Retrieval Strategy Benchmark (Latest Ablation)</h3>
+        <div class="charts-grid">
+          <div class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Search Mode Accuracy</h3>
+                <p class="hint">Higher is better &bull; Tested on 72 real sample questions</p>
+              </div>
+              <div class="chart-legend" aria-hidden="true">
+                <span class="legend-item"><i class="legend-dot primary"></i>Answer Accuracy</span>
+                <span class="legend-item"><i class="legend-dot secondary"></i>Citation Proof</span>
+                <span class="legend-item"><i class="legend-dot neutral"></i>Right Page Found</span>
+              </div>
+            </div>
+            <div id="benchmarkChartContainer"></div>
           </div>
-          <div id="benchmarkContainer"></div>
+
+          <div class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Your Recent Question Speeds</h3>
+                <p class="hint">Shorter bar means faster total answer time</p>
+              </div>
+            </div>
+            <div id="latencyChartContainer"></div>
+          </div>
+        </div>
+
+        <div class="glossary-grid" aria-label="Plain-English guide to metrics">
+          <div class="glossary-card">
+            <strong>Right Page Found</strong>
+            <p>How often the needed page appeared inside the top 5 search results.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Answer Accuracy</strong>
+            <p>How often answers stuck strictly to your uploaded files without guessing.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Citation Proof</strong>
+            <p>How often the clickable <code>[file, page]</code> tag matched the exact source.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Refuses Bad Guesses</strong>
+            <p>How often AskPage stopped honestly when the answer wasn&rsquo;t in your files.</p>
+          </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <h3>Recent Request Telemetry Traces</h3>
-            <button type="button" id="refreshMetricsBtn" class="btn btn-ghost">Refresh</button>
+            <div>
+              <h3>Full Search Mode Scorecard</h3>
+              <p class="hint">Side-by-side comparison from our 72-question evaluation benchmark</p>
+            </div>
           </div>
-          <div id="tracesContainer"></div>
+          <div class="table-scroll" id="benchmarkContainer"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Your Recent Questions Log</h3>
+              <p class="hint">Detailed timing and size for each question you asked</p>
+            </div>
+          </div>
+          <div class="table-scroll" id="tracesContainer"></div>
         </div>
       </div>
     </section>
@@ -694,6 +753,6 @@
   </main>
 
   <script src="/config.js?v=2"></script>
-  <script src="/app.js?v=6"></script>
+  <script src="/app.js?v=7"></script>
 </body>
 </html>
