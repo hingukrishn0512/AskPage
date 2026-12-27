@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gc
+import importlib.util
 import logging
 import math
 from typing import Protocol
@@ -210,6 +211,57 @@ class HuggingFaceAPIEmbedder:
         return self._call_api([text])[0]
 
 
+class FastEmbedEmbedder:
+    """Lightweight ONNX Runtime embedder (no PyTorch, ~67MB INT8 BAAI/bge-small-en-v1.5)."""
+
+    def __init__(
+        self,
+        model_name: str | None = None,
+        batch_size: int | None = None,
+    ) -> None:
+        settings = get_settings()
+        self.model_name = model_name or settings.embedding_model
+        self.batch_size = min(16, batch_size or settings.embedding_batch_size)
+        self.threads = max(1, settings.torch_num_threads)
+        self._model = None
+
+    def unload(self) -> None:
+        """Release ONNX session from memory."""
+        if self._model is not None:
+            self._model = None
+            gc.collect()
+
+    def _load_model(self):
+        if self._model is None:
+            from fastembed import TextEmbedding
+
+            logger.info(
+                "Loading FastEmbed ONNX model %s (threads=%d)...", self.model_name, self.threads
+            )
+            self._model = TextEmbedding(model_name=self.model_name, threads=self.threads)
+            gc.collect()
+        return self._model
+
+    def embed_texts(self, texts: list[str]) -> list[list[float]]:
+        """Embed passage chunks in small batches with L2 normalization."""
+        if not texts:
+            return []
+        model = self._load_model()
+        vectors = list(model.embed(texts, batch_size=self.batch_size))
+        result = [_l2_normalize([float(x) for x in vec]) for vec in vectors]
+        gc.collect()
+        return result
+
+    def embed_query(self, query: str) -> list[float]:
+        """Embed query using BGE retrieval instruction when applicable."""
+        model = self._load_model()
+        text = query.strip()
+        if "bge" in self.model_name.lower() and not text.startswith(BGE_QUERY_INSTRUCTION):
+            text = f"{BGE_QUERY_INSTRUCTION}{text}"
+        vec = next(iter(model.embed([text], batch_size=1)))
+        return _l2_normalize([float(x) for x in vec])
+
+
 _embedder_instance: BaseEmbedder | None = None
 
 
@@ -220,19 +272,25 @@ def reset_embedder() -> None:
 
 
 def get_embedder() -> BaseEmbedder:
-    """Return configured embedder (prefers zero-PyTorch HF API when HF_TOKEN is set)."""
+    """Return configured embedder (prefers zero-PyTorch FastEmbed ONNX when installed)."""
     global _embedder_instance
     if _embedder_instance is None:
         settings = get_settings()
-        token = (settings.hf_token or "").strip()
-        use_hf = settings.embedding_provider == "hf_api" or (
-            settings.embedding_provider == "auto" and bool(token)
-        )
-        if use_hf:
+        provider = settings.embedding_provider
+        if provider == "fastembed":
+            logger.info("Using FastEmbed ONNX embedder (%s).", settings.embedding_model)
+            _embedder_instance = FastEmbedEmbedder()
+        elif provider == "hf_api":
+            token = (settings.hf_token or "").strip()
             if not token:
                 raise RuntimeError("EMBEDDING_PROVIDER='hf_api' requires HF_TOKEN to be set.")
-            logger.info("Using zero-PyTorch Hugging Face API embedder (%s).", settings.embedding_model)
+            logger.info("Using Hugging Face API embedder (%s).", settings.embedding_model)
             _embedder_instance = HuggingFaceAPIEmbedder(api_token=token)
+        elif provider == "local":
+            _embedder_instance = SentenceTransformerEmbedder()
+        elif importlib.util.find_spec("fastembed") is not None:
+            logger.info("Auto-selected FastEmbed ONNX embedder (%s).", settings.embedding_model)
+            _embedder_instance = FastEmbedEmbedder()
         else:
             _embedder_instance = SentenceTransformerEmbedder()
     return _embedder_instance

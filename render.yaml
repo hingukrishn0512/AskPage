@@ -10,7 +10,11 @@ services:
         value: production
       - key: EMBEDDING_DEVICE
         value: cpu
+      - key: EMBEDDING_PROVIDER
+        value: fastembed
       - key: ENABLE_MODEL_WARMUP
+        value: "false"
+      - key: ENABLE_LOCAL_RERANKER
         value: "false"
       - key: LOW_MEMORY_MODE
         value: "true"

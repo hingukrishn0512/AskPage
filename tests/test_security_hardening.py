@@ -175,3 +175,31 @@ async def test_retrieve_falls_back_to_sparse_when_embedder_fails():
     assert timings["rerank_ms"] == 0.0
     mock_lead.assert_awaited_once()
 
+
+def test_fastembed_embedder_normalizes_vectors():
+    import sys
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+
+    import numpy as np
+
+    from app.retrieval.embedder import FastEmbedEmbedder
+
+    fake_model = MagicMock()
+    fake_model.embed.return_value = iter([np.array([3.0, 4.0, 0.0]), np.array([0.0, 3.0, 4.0])])
+    fake_module = SimpleNamespace(TextEmbedding=MagicMock(return_value=fake_model))
+
+    orig = sys.modules.get("fastembed")
+    sys.modules["fastembed"] = fake_module
+    try:
+        emb = FastEmbedEmbedder(model_name="BAAI/bge-small-en-v1.5")
+        vecs = emb.embed_texts(["hello", "world"])
+        assert len(vecs) == 2
+        assert abs(vecs[0][0] - 0.6) < 1e-6
+        assert abs(vecs[1][2] - 0.8) < 1e-6
+    finally:
+        if orig is None:
+            sys.modules.pop("fastembed", None)
+        else:
+            sys.modules["fastembed"] = orig
+

@@ -10,24 +10,24 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     NUMEXPR_NUM_THREADS=1 \
     TOKENIZERS_PARALLELISM=false \
     HF_HUB_DISABLE_PROGRESS_BARS=1 \
+    EMBEDDING_PROVIDER=fastembed \
     ENABLE_MODEL_WARMUP=false \
+    ENABLE_LOCAL_RERANKER=false \
     LOW_MEMORY_MODE=true \
     TORCH_NUM_THREADS=1 \
     EMBEDDING_BATCH_SIZE=8
 
 WORKDIR /app
 
-# System dependencies required for PyMuPDF / asyncpg / sentence-transformers
+# System dependencies required for PyMuPDF / asyncpg
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
     curl \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
+COPY requirements-render.txt .
 RUN pip install --upgrade pip && \
-    pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && \
-    pip install --no-cache-dir -r requirements.txt
+    pip install --no-cache-dir -r requirements-render.txt
 
 COPY app/ ./app/
 COPY evals/ ./evals/

@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     db_max_overflow: int = 20
 
     # Embeddings & Reranking
-    embedding_provider: Literal["auto", "local", "hf_api"] = "auto"
+    embedding_provider: Literal["auto", "fastembed", "local", "hf_api"] = "auto"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_dim: int = 384
     embedding_batch_size: int = 16

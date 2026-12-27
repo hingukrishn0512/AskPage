@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gc
+import importlib.util
 import logging
 import math
 
@@ -76,12 +77,11 @@ class CrossEncoderReranker:
         if not texts:
             return []
         settings = get_settings()
-        skip_local_torch = (not settings.enable_local_reranker) or (
-            settings.low_memory_mode
-            and (
-                settings.embedding_provider == "hf_api"
-                or (settings.embedding_provider == "auto" and bool((settings.hf_token or "").strip()))
-            )
+        skip_local_torch = (
+            (not settings.enable_local_reranker)
+            or settings.low_memory_mode
+            or settings.embedding_provider in {"fastembed", "hf_api"}
+            or importlib.util.find_spec("torch") is None
         )
         if skip_local_torch:
             # Lightweight zero-PyTorch lexical overlap fallback to avoid OOM on 512 MB hosts
